@@ -10,6 +10,7 @@
 	using RabbitOM.Decoder.FFMpeg.Streaming.Media.Outputs;
 	using RabbitOM.Decoder.FFMpeg.Streaming.Media.Renders;
 
+    // TODO: add the graph builder later
 	public sealed class RtspVideoChannel : IDisposable
 	{
 		private readonly RtspClient _client;
