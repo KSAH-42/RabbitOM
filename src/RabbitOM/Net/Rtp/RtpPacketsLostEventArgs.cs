@@ -14,9 +14,6 @@ namespace RabbitOM.Net.Rtp
             NumberOfPacketLost = numberOfPacketLost;
         }
 
-        public int NumberOfPacketLost
-        {
-            get;
-        }
+        public int NumberOfPacketLost { get; }
     }
 }
