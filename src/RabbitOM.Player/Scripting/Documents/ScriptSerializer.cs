@@ -1,4 +1,4 @@
-﻿using RabbitOM.Player.Data;
+﻿// TODO: wrap script code into CDATA[[ ]]
 using System;
 using System.Xml.Linq;
 
@@ -37,7 +37,7 @@ namespace RabbitOM.Player.Scripting.Documents
 
 			return root.ToString();
 		}
-
+	
 		public static Script Deserialize( string input )
 		{
 			if ( string.IsNullOrWhiteSpace( input ) )
