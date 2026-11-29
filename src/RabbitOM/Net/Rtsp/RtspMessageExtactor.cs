@@ -342,9 +342,9 @@ namespace RabbitOM.Net.Rtsp
                     return false;
                 }
 
-                _interleavedPacket = new RtspInterleavedPacket(channel, buffer);
+                _interleavedPacket = new RtspPacket(buffer , channel);
 
-                return true; 
+                return true;
             }
         }
 

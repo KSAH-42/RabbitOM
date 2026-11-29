@@ -13,7 +13,7 @@ namespace RabbitOM.Net.Rtsp
     /// </summary>
     /// <typeparam name="TElement">the element type</typeparam>
     public partial class RtspConcurrentQueue<TElement> : IEnumerable , IEnumerable<TElement> , ICollection, IReadOnlyCollection<TElement>
-        where TElement : class
+        
     {
         private readonly object _lock;
 

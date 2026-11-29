@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public class RtpPacketAddedEventArgs : EventArgs
+    public struct RtpPacketAddedEventArgs
     {
         public RtpPacketAddedEventArgs( RtpPacket packet  )
         {

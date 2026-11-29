@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public class RtpPacketsLostEventArgs : EventArgs
+    public struct RtpPacketsLostEventArgs
     {
         public RtpPacketsLostEventArgs( int numberOfPacketLost  )
         {

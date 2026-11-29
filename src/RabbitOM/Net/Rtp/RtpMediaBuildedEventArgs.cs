@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public class RtpMediaBuildedEventArgs : EventArgs
+    public struct RtpMediaBuildedEventArgs
     {
         public RtpMediaBuildedEventArgs( RtpMediaElement element )
         {

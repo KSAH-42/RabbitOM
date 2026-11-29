@@ -36,6 +36,11 @@ namespace RabbitOM.Net.Rtp
                 throw new ArgumentException( "the packet seems to be incorrect" , nameof( packet ) );
             }
 
+            if ( RtpPacket.IsRtcpType( packet ) )
+            {
+                throw new ArgumentException( "Rtcp packet must not be used by rtp frame builder" , nameof( packet ) );
+            }
+
             if ( MinimumPayloadSize.HasValue && MinimumPayloadSize > packet.Payload.Count )
             {
                 throw new InvalidOperationException( $"UnAuthorize packet: invalid payload minimum size {packet.Payload.Count}" );
@@ -60,6 +65,11 @@ namespace RabbitOM.Net.Rtp
         public override bool TryInspect( RtpPacket packet )
         {
             if ( packet == null || ! packet.TryValidate() )
+            {
+                return false;
+            }
+
+            if ( RtpPacket.IsRtcpType( packet ) )
             {
                 return false;
             }

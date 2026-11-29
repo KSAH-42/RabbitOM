@@ -2,59 +2,23 @@
 
 namespace RabbitOM.Net.Rtsp
 {
-    /// <summary>
-    /// Represent a packet
-    /// </summary>
     public class RtspPacket
     {
-        private readonly byte[] _data = null;
+        public readonly static RtspPacket Null = new RtspPacket( new byte[0] );
 
-
-
-        /// <summary>
-        /// Represent a null object value
-        /// </summary>
-        public readonly static RtspPacket Null = new RtspPacket();
-
-        
-        
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        private RtspPacket()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="data">the data</param>
         public RtspPacket( byte[] data )
         {
-            _data = data;
+            Data = data;
         }
 
-
-
-
-        /// <summary>
-        /// Gets the data
-        /// </summary>
-        public byte[] Data
+        public RtspPacket( byte[] data , byte channel )
         {
-            get => _data;
+            Data = data;
+            Channel = channel;
         }
 
+        public byte[] Data { get; }
 
-
-
-        /// <summary>
-        /// Validate
-        /// </summary>
-        /// <returns>returns true for a success, otherwise false</returns>
-        public virtual bool TryValidate()
-        {
-            return _data != null && _data.Length > 0;
-        }
+        public byte? Channel { get; }
     }
 }

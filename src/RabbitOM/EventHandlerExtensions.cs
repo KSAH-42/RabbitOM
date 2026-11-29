@@ -15,9 +15,15 @@ namespace RabbitOM
             return TryDynamicInvoke( handler , sender ,e );
         }
 
-        private static bool TryDynamicInvoke( Delegate handler, object sender, EventArgs e)
+        public static bool TryInvoke<TEventArg>( this EventHandler<TEventArg> handler , object sender , in TEventArg e )
+            where TEventArg : struct
         {
-            if ( sender == null || e == null || handler == null )
+            return TryDynamicInvoke( handler , sender ,e );
+        }
+
+        private static bool TryDynamicInvoke<TEventArg>( Delegate handler, object sender, TEventArg e)
+        {
+            if ( sender == null || handler == null )
             {
                 return false;
             }
