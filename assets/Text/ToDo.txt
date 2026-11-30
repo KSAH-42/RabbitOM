@@ -1,7 +1,0 @@
-Adding powershell scripts for building as:
-	- default
-	- create-distrib -Debug/-Release -Path . +:
-		compress-archive
-	- install-distrib
-	- uninstall-distrib
-	
