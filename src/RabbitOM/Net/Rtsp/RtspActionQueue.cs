@@ -8,7 +8,7 @@ namespace RabbitOM.Net.Rtsp
     public sealed class RtspActionQueue : RtspConcurrentQueue<Action>
     {
         /// <summary>
-        /// Occurs during a custom validaton
+        /// Occurs during a custom validation
         /// </summary>
         /// <param name="action">the action</param>
         /// <returns>returns true for a success, otherwise false</returns>

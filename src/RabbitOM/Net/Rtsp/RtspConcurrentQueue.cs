@@ -13,7 +13,6 @@ namespace RabbitOM.Net.Rtsp
     /// </summary>
     /// <typeparam name="TElement">the element type</typeparam>
     public partial class RtspConcurrentQueue<TElement> : IEnumerable , IEnumerable<TElement> , ICollection, IReadOnlyCollection<TElement>
-        
     {
         private readonly object _lock;
 
@@ -23,32 +22,34 @@ namespace RabbitOM.Net.Rtsp
 
         private readonly Scope _scope;
 
+        private readonly int _maximum;
 
 
 
 
 
         /// <summary>
-        /// Initilize a new instance of queue
+        /// Initialize a new instance of queue
         /// </summary>
-        public RtspConcurrentQueue()
-            : this ( 1000 )
+        public RtspConcurrentQueue() : this( 25000 )
         {
         }
 
+
         /// <summary>
-        /// Initilize a new instance of queue
+        /// Initialize a new instance of queue
         /// </summary>
-        /// <param name="capacity">the capacity</param>
-        public RtspConcurrentQueue( int capacity )
+        /// <param name="maximum">the _maximum</param>
+        public RtspConcurrentQueue( int maximum )
         {
-            if ( capacity <= 0 )
+            if ( maximum <= 0 )
             {
-                throw new ArgumentOutOfRangeException( nameof( capacity ) );
+                throw new ArgumentOutOfRangeException( nameof( maximum ) );
             }
 
+            _maximum    = maximum;
             _lock       = new object();
-            _collection = new Queue<TElement>( capacity );
+            _collection = new Queue<TElement>( maximum );
             _eventHandle= new ManualResetEventSlim( false );
             _scope      = new Scope( this );
         }
@@ -103,7 +104,7 @@ namespace RabbitOM.Net.Rtsp
             {
                 lock ( _lock )
                 {
-                    return _collection.Count <= 0 ;
+                    return _collection.Count == 0 ;
                 }
             }
         }
@@ -269,7 +270,7 @@ namespace RabbitOM.Net.Rtsp
         /// <exception cref="ArgumentNullException"/>
         public void Enqueue( TElement element )
         {
-            if ( element == null )
+            if ( element is null )
             {
                 throw new ArgumentNullException( nameof( element ) );
             }
@@ -283,7 +284,10 @@ namespace RabbitOM.Net.Rtsp
                         throw new ArgumentException( nameof( element ) );
                     }
 
-                    OnEnqueue( element );
+                    if ( _collection.Count >= _maximum )
+                    {
+                        _collection.Dequeue();
+                    }
 
                     _collection.Enqueue( element );
                 }
@@ -312,7 +316,7 @@ namespace RabbitOM.Net.Rtsp
         /// <returns>returns true for a success, otherwise false</returns>
         public bool TryEnqueue( TElement element )
         {
-            if ( element == null )
+            if ( element is null )
             {
                 return false;
             }
@@ -326,7 +330,10 @@ namespace RabbitOM.Net.Rtsp
                         return false;
                     }
 
-                    OnEnqueue( element );
+                    if ( _collection.Count >= _maximum )
+                    {
+                        _collection.Dequeue();
+                    }
 
                     _collection.Enqueue( element );
 
@@ -387,14 +394,6 @@ namespace RabbitOM.Net.Rtsp
         protected virtual bool OnValidate( TElement element )
         {
             return true;
-        }
-
-        /// <summary>
-        /// Occurs before adding an element
-        /// </summary>
-        /// <param name="element">the element</param>
-        protected virtual void OnEnqueue( TElement element )
-        {
         }
     }
 }

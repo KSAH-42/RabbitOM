@@ -7,46 +7,30 @@ namespace RabbitOM.Net.Rtsp
     /// </summary>
     public sealed class RtspChunkQueue : RtspConcurrentQueue<byte[]>
     {
-        private readonly int _maximum = 0;
-
         /// <summary>
-        /// Constructor
+        /// Initialize a new instance
         /// </summary>
         public RtspChunkQueue()
-            : this( 32000 )
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initialize a new instance
         /// </summary>
         /// <param name="maximum ">the maximum of packets allowed</param>
         /// <exception cref="ArgumentOutOfRangeException"/>
-        public RtspChunkQueue( int maximum )
+        public RtspChunkQueue( int maximum ) : base( maximum )
         {
-            _maximum = maximum > 0 ? maximum : throw new ArgumentOutOfRangeException(nameof(maximum));
         }
 
         /// <summary>
-        /// Occurs during a custom validaton
+        /// Occurs during a custom validation
         /// </summary>
         /// <param name="chunk">the chunk</param>
         /// <returns>returns true for a success, otherwise false</returns>
-        protected override bool OnValidate( byte[] chunk)
+        protected override bool OnValidate( byte[] chunk )
         {
             return chunk != null && chunk.Length > 0;
-        }
-
-        /// <summary>
-        /// Occurs before adding an element
-        /// </summary>
-        /// <param name="chunk">the chunk</param>
-        protected override void OnEnqueue( byte[] chunk )
-        {
-            while ( Items.Count >= _maximum )
-            {
-                Items.Dequeue();
-            }
         }
     }
 }

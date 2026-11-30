@@ -3,6 +3,7 @@
 [![Build](https://github.com/KSAH-42/RabbitOM/actions/workflows/dotnet-desktop.yml/badge.svg)](https://github.com/KSAH-42/RabbitOM/actions/workflows/dotnet-desktop.yml)
 
 ![Player](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/RabbitOM.Home.png)
+Copyright Kader SAHNINE, commercial usage are allowed
 
 Follow this link to download binaries: https://github.com/KSAH-42/RabbitOM/releases
 
@@ -340,5 +341,3 @@ static class Program
     }
 }
 ~~~~
-
-Copyright Kader SAHNINE, commercial usage are allowed

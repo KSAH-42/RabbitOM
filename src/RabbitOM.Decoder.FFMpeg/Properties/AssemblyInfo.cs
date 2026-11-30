@@ -6,4 +6,4 @@ using System.Reflection;
 [assembly: AssemblyTitle("RabbitOM.Decoder.FFMpeg")]
 [assembly: AssemblyDescription("Media Decoder")]
 [assembly: AssemblyTrademark("RabbitOM™")]
-[assembly: AssemblyVersion("2.2.0.*")]
+[assembly: AssemblyVersion("2.2.1.*")]

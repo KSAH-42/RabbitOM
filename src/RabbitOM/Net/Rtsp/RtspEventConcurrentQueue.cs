@@ -7,46 +7,30 @@ namespace RabbitOM.Net.Rtsp
     /// </summary>
     public sealed class RtspEventConcurrentQueue : RtspConcurrentQueue<EventArgs>
     {
-        private readonly int _maximum = 0;
-
         /// <summary>
-        /// Constructor
+        /// Initialize a new instance
         /// </summary>
         public RtspEventConcurrentQueue()
-            : this( 16000 )
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initialize a new instance
         /// </summary>
         /// <param name="maximum ">the maximum of packets allowed</param>
         /// <exception cref="ArgumentOutOfRangeException"/>
-        public RtspEventConcurrentQueue( int maximum )
+        public RtspEventConcurrentQueue( int maximum ) : base( maximum )
         {
-            _maximum = maximum > 0 ? maximum : throw new ArgumentOutOfRangeException( nameof( maximum ) );
         }
 
         /// <summary>
-        /// Occurs during a custom validaton
+        /// Occurs during a custom validation
         /// </summary>
         /// <param name="eventArgs">the action</param>
         /// <returns>returns true for a success, otherwise false</returns>
         protected override bool OnValidate( EventArgs eventArgs )
         {
             return eventArgs != null;
-        }
-
-        /// <summary>
-        /// Occurs before adding an element
-        /// </summary>
-        /// <param name="eventArgs">the event args</param>
-        protected override void OnEnqueue( EventArgs eventArgs )
-        {
-            while ( Items.Count >= _maximum )
-            {
-                Items.Dequeue();
-            }
         }
     }
 }
