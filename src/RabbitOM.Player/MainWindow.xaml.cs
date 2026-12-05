@@ -32,10 +32,12 @@ namespace RabbitOM.Player
         {
             InitializeComponent();
 
+            CommandBindings.Add( new CommandBinding( ToggleFullScreenCommand , OnToggleFullScreen ));
+            CommandBindings.Add( new CommandBinding( ToggleMainMenuCommand , OnToggleMainMenu ));
+            CommandBindings.Add( new CommandBinding( ToggleBarAddressCommand , OnToggleBarAddress ));
             CommandBindings.Add( new CommandBinding( ToggleStartStopStreamingCommand , OnToggleStartStopStreaming ));
             CommandBindings.Add( new CommandBinding( StartStreamingCommand , OnStartStreaming ));
             CommandBindings.Add( new CommandBinding( StopStreamingCommand , OnStopStreaming ));
-            CommandBindings.Add( new CommandBinding( ToggleFullScreenCommand , OnToggleFullScreen ));
             CommandBindings.Add( new CommandBinding( ToggleStretchCommand , OnToggleStretch ));
             CommandBindings.Add( new CommandBinding( ShowNetworkSettingsDialogCommand , OnShowNetworkSettingsDialog ));
             CommandBindings.Add( new CommandBinding( ShowUrisDialogCommand , OnShowUrisDialog ));
@@ -53,12 +55,14 @@ namespace RabbitOM.Player
 
 
 
+        public RoutedCommand ToggleFullScreenCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleMainMenuCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleBarAddressCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleStartStopStreamingCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleStretchCommand { get; } = new RoutedCommand();
         public RoutedCommand CloseCommand { get; } = new RoutedCommand();
         public RoutedCommand StartStreamingCommand { get; } = new RoutedCommand();
         public RoutedCommand StopStreamingCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleStartStopStreamingCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleFullScreenCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleStretchCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowNetworkSettingsDialogCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowUrisDialogCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowAboutDialogCommand { get; } = new RoutedCommand();
@@ -192,6 +196,16 @@ namespace RabbitOM.Player
         private void OnToggleFullScreen( object sender , ExecutedRoutedEventArgs e )
         {
             DialogStyle.SetFullScreen( this , ! DialogStyle.GetFullScreen( this ) );
+        }
+
+        private void OnToggleMainMenu( object sender , ExecutedRoutedEventArgs e )
+        {
+            MainMenuVisibility = MainMenuVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void OnToggleBarAddress( object sender , ExecutedRoutedEventArgs e )
+        {
+            BarAddressVisibility = BarAddressVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void OnShowNetworkSettingsDialog( object sender , ExecutedRoutedEventArgs e )
