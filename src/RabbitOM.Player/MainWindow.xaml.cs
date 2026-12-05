@@ -17,11 +17,16 @@ namespace RabbitOM.Player
 
     public partial class MainWindow : Window
     {
+        public static readonly DependencyProperty MainMenuVisibilityProperty = DependencyProperty.Register( nameof(MainMenuVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Visible) );
+        public static readonly DependencyProperty BarAddressVisibilityProperty = DependencyProperty.Register( nameof(BarAddressVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Visible) );
+        public static readonly DependencyProperty InfoVisibilityProperty = DependencyProperty.Register( nameof(InfoVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Collapsed,OnInfoVisibilityChanged) );
+        public static readonly DependencyProperty StatisticsVisibilityProperty = DependencyProperty.Register( nameof(StatisticsVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Hidden,OnStatisticsVisibilityChanged) );
         public static readonly DependencyProperty StreamingStatusProperty = DependencyProperty.Register( nameof(StreamingStatus), typeof(bool) , typeof(MainWindow) );
         public static readonly DependencyProperty SelectedSourceProperty = DependencyProperty.Register( nameof(SelectedSource), typeof(string) , typeof(MainWindow) );
         public static readonly DependencyProperty StretchImageProperty = DependencyProperty.Register( nameof(StretchImage), typeof(Stretch) , typeof(MainWindow) , new PropertyMetadata(Stretch.Fill,OnStretchImageChanged) );
-        public static readonly DependencyProperty InfoVisibilityProperty = DependencyProperty.Register( nameof(InfoVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Collapsed,OnInfoVisibilityChanged) );
-        public static readonly DependencyProperty StatisticsVisibilityProperty = DependencyProperty.Register( nameof(StatisticsVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Hidden,OnStatisticsVisibilityChanged) );
+
+
+
 
         public MainWindow()
         {
@@ -66,6 +71,32 @@ namespace RabbitOM.Player
         public RoutedCommand ToggleStartScriptCommand { get; } = new RoutedCommand();
 
 
+
+
+        public Visibility MainMenuVisibility
+        {
+            get => (Visibility) GetValue( MainMenuVisibilityProperty );
+            set => SetValue( MainMenuVisibilityProperty , value );
+        }
+
+        public Visibility BarAddressVisibility
+        {
+            get => (Visibility) GetValue( BarAddressVisibilityProperty );
+            set => SetValue( BarAddressVisibilityProperty , value );
+        }
+
+        public Visibility InfoVisibility
+        {
+            get => (Visibility) GetValue( InfoVisibilityProperty );
+            set => SetValue( InfoVisibilityProperty , value );
+        }
+
+        public Visibility StatisticsVisibility
+        {
+            get => (Visibility) GetValue( StatisticsVisibilityProperty );
+            set => SetValue( StatisticsVisibilityProperty , value );
+        }
+
         public bool StreamingStatus
         {
             get => (bool) GetValue( StreamingStatusProperty );
@@ -84,21 +115,10 @@ namespace RabbitOM.Player
             set => SetValue( StretchImageProperty , value );
         }
 
-        public Visibility InfoVisibility
-        {
-            get => (Visibility) GetValue( InfoVisibilityProperty );
-            set => SetValue( InfoVisibilityProperty , value );
-        }
-
-        public Visibility StatisticsVisibility
-        {
-            get => (Visibility) GetValue( StatisticsVisibilityProperty );
-            set => SetValue( StatisticsVisibilityProperty , value );
-        }
-
         public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>( new ApplicationConfigurationProvider(ConfigurationProvider.Default.Configuration).GetConfiguration().VideoSources.Select( element => element.Uri ) );
 
         public MediaPlayerControl MediaPlayer { get => _mediaPlayer; }
+
 
 
 
