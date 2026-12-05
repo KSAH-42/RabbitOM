@@ -105,76 +105,81 @@
 		<Grid Margin="1,1,1,1" >
 
 			<Grid.RowDefinitions>
-				<RowDefinition Height="39" />
+				<RowDefinition Height="Auto" />
 				<RowDefinition Height="*" />
 			</Grid.RowDefinitions>
 
-			<Grid Grid.Row="0" Margin="0,2,0,0" >
+			<StackPanel Grid.Row="0" Margin="0,3,0,0" Visibility="Visible" Height="36" >
 
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="82" />
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="39" />
-					<ColumnDefinition Width="102" />
-				</Grid.ColumnDefinitions>
-
-				<Grid Grid.Column="0">
-
-					<TextBlock Margin="10,5,1,1"
-                               HorizontalAlignment="Left" 
-                               VerticalAlignment="Top" 
-                               Foreground="White"
-                               TextAlignment="Right"
-                               Text="RTSP URI :" 
-                               />
-
-				</Grid>
-
-				<Grid Grid.Column="1">
+				<Grid>
+					
 					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="313*"/>
-						<ColumnDefinition Width="344*"/>
+						<ColumnDefinition Width="82" />
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="39" />
+						<ColumnDefinition Width="102" />
 					</Grid.ColumnDefinitions>
 
-					<ComboBox x:Name="UriSources"
-                              VerticalAlignment="Top" 
-                              SelectedIndex="0" 
-                              Height="29" 
-                              IsEditable="True" 
-                              Text="{Binding SelectedSource,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
-                              ItemsSource="{Binding Sources,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
-                              MaxDropDownHeight="350" Grid.ColumnSpan="2"
-                              />
+					<Grid Grid.Column="0">
+
+						<TextBlock Margin="10,5,1,1"
+								   HorizontalAlignment="Left" 
+								   VerticalAlignment="Top" 
+								   Foreground="White"
+								   TextAlignment="Right"
+								   Text="RTSP URI :" 
+								   />
+
+					</Grid>
+
+					<Grid Grid.Column="1" >
+						
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="313*"/>
+							<ColumnDefinition Width="344*"/>
+						</Grid.ColumnDefinitions>
+
+						<ComboBox x:Name="UriSources"
+									VerticalAlignment="Top" 
+									SelectedIndex="0" 
+									Height="29" 
+									IsEditable="True" 
+									Text="{Binding SelectedSource,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
+									ItemsSource="{Binding Sources,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
+									MaxDropDownHeight="350" Grid.ColumnSpan="2"
+									/>
+
+					</Grid>
+
+					<Grid Grid.Column="2">
+
+						<Button Margin="0,0,0,0"
+								HorizontalAlignment="Right" 
+								VerticalAlignment="Top" 
+								Width="33" 
+								Height="29"
+								Content="..."
+								Command="{Binding ShowUrisDialogCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
+								/>
+
+					</Grid>
+
+					<Grid Grid.Column="3">
+
+						<Button Margin="0,0,7,0"
+								HorizontalAlignment="Right" 
+								VerticalAlignment="Top" 
+								Width="89" 
+								Height="29"
+								Content="{Binding StreamingStatus,Mode=OneWay,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource StreamingStatusValueConverter},RelativeSource={RelativeSource AncestorType=Window}}" 
+								Command="{Binding ToggleStartStopStreamingCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
+								/>
+
+					</Grid>
 
 				</Grid>
-
-				<Grid Grid.Column="2">
-
-					<Button Margin="0,0,0,0"
-                            HorizontalAlignment="Right" 
-                            VerticalAlignment="Top" 
-                            Width="33" 
-                            Height="29"
-                            Content="..."
-                            Command="{Binding ShowUrisDialogCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
-                            />
-
-				</Grid>
-
-				<Grid Grid.Column="3">
-
-					<Button Margin="0,0,7,0"
-							HorizontalAlignment="Right" 
-							VerticalAlignment="Top" 
-							Width="89" 
-							Height="29"
-							Content="{Binding StreamingStatus,Mode=OneWay,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource StreamingStatusValueConverter},RelativeSource={RelativeSource AncestorType=Window}}" 
-							Command="{Binding ToggleStartStopStreamingCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
-							/>
-
-				</Grid>
-
-			</Grid>
+				
+			</StackPanel>
 
 			<Grid Grid.Row="1" Margin="1,0,1,1">
 
