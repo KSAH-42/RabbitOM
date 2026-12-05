@@ -103,6 +103,8 @@
 						  Command="{Binding SaveImageCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
 						  />
 
+				<Separator/>
+
 				<MenuItem Header="Toggle pane" 
 						  Command="{Binding TabNextCommand,RelativeSource={RelativeSource AncestorType=Window}}"
 						  InputGestureText="F8" 
