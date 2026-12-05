@@ -6,4 +6,4 @@
 [assembly: AssemblyTitle("RabbitOM.Node")]
 [assembly: AssemblyDescription("Rtsp node")]
 [assembly: AssemblyTrademark("RabbitOM™")]
-[assembly: AssemblyVersion("2.2.1.*")]
+[assembly: AssemblyVersion("2.2.2.*")]

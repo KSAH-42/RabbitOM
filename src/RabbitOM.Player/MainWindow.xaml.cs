@@ -17,20 +17,27 @@ namespace RabbitOM.Player
 
     public partial class MainWindow : Window
     {
+        public static readonly DependencyProperty MainMenuVisibilityProperty = DependencyProperty.Register( nameof(MainMenuVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Visible) );
+        public static readonly DependencyProperty BarAddressVisibilityProperty = DependencyProperty.Register( nameof(BarAddressVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Visible) );
+        public static readonly DependencyProperty InfoVisibilityProperty = DependencyProperty.Register( nameof(InfoVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Collapsed,OnInfoVisibilityChanged) );
+        public static readonly DependencyProperty StatisticsVisibilityProperty = DependencyProperty.Register( nameof(StatisticsVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Hidden,OnStatisticsVisibilityChanged) );
         public static readonly DependencyProperty StreamingStatusProperty = DependencyProperty.Register( nameof(StreamingStatus), typeof(bool) , typeof(MainWindow) );
         public static readonly DependencyProperty SelectedSourceProperty = DependencyProperty.Register( nameof(SelectedSource), typeof(string) , typeof(MainWindow) );
         public static readonly DependencyProperty StretchImageProperty = DependencyProperty.Register( nameof(StretchImage), typeof(Stretch) , typeof(MainWindow) , new PropertyMetadata(Stretch.Fill,OnStretchImageChanged) );
-        public static readonly DependencyProperty InfoVisibilityProperty = DependencyProperty.Register( nameof(InfoVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Collapsed,OnInfoVisibilityChanged) );
-        public static readonly DependencyProperty StatisticsVisibilityProperty = DependencyProperty.Register( nameof(StatisticsVisibility), typeof(Visibility) , typeof(MainWindow) , new PropertyMetadata(Visibility.Hidden,OnStatisticsVisibilityChanged) );
+
+
+
 
         public MainWindow()
         {
             InitializeComponent();
 
+            CommandBindings.Add( new CommandBinding( ToggleFullScreenCommand , OnToggleFullScreen ));
+            CommandBindings.Add( new CommandBinding( ToggleMainMenuCommand , OnToggleMainMenu ));
+            CommandBindings.Add( new CommandBinding( ToggleBarAddressCommand , OnToggleBarAddress ));
             CommandBindings.Add( new CommandBinding( ToggleStartStopStreamingCommand , OnToggleStartStopStreaming ));
             CommandBindings.Add( new CommandBinding( StartStreamingCommand , OnStartStreaming ));
             CommandBindings.Add( new CommandBinding( StopStreamingCommand , OnStopStreaming ));
-            CommandBindings.Add( new CommandBinding( ToggleFullScreenCommand , OnToggleFullScreen ));
             CommandBindings.Add( new CommandBinding( ToggleStretchCommand , OnToggleStretch ));
             CommandBindings.Add( new CommandBinding( ShowNetworkSettingsDialogCommand , OnShowNetworkSettingsDialog ));
             CommandBindings.Add( new CommandBinding( ShowUrisDialogCommand , OnShowUrisDialog ));
@@ -48,12 +55,14 @@ namespace RabbitOM.Player
 
 
 
+        public RoutedCommand ToggleFullScreenCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleMainMenuCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleBarAddressCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleStartStopStreamingCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleStretchCommand { get; } = new RoutedCommand();
         public RoutedCommand CloseCommand { get; } = new RoutedCommand();
         public RoutedCommand StartStreamingCommand { get; } = new RoutedCommand();
         public RoutedCommand StopStreamingCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleStartStopStreamingCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleFullScreenCommand { get; } = new RoutedCommand();
-        public RoutedCommand ToggleStretchCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowNetworkSettingsDialogCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowUrisDialogCommand { get; } = new RoutedCommand();
         public RoutedCommand ShowAboutDialogCommand { get; } = new RoutedCommand();
@@ -65,6 +74,32 @@ namespace RabbitOM.Player
         public RoutedCommand TabNextCommand { get; } = new RoutedCommand();
         public RoutedCommand ToggleStartScriptCommand { get; } = new RoutedCommand();
 
+
+
+
+        public Visibility MainMenuVisibility
+        {
+            get => (Visibility) GetValue( MainMenuVisibilityProperty );
+            set => SetValue( MainMenuVisibilityProperty , value );
+        }
+
+        public Visibility BarAddressVisibility
+        {
+            get => (Visibility) GetValue( BarAddressVisibilityProperty );
+            set => SetValue( BarAddressVisibilityProperty , value );
+        }
+
+        public Visibility InfoVisibility
+        {
+            get => (Visibility) GetValue( InfoVisibilityProperty );
+            set => SetValue( InfoVisibilityProperty , value );
+        }
+
+        public Visibility StatisticsVisibility
+        {
+            get => (Visibility) GetValue( StatisticsVisibilityProperty );
+            set => SetValue( StatisticsVisibilityProperty , value );
+        }
 
         public bool StreamingStatus
         {
@@ -84,21 +119,10 @@ namespace RabbitOM.Player
             set => SetValue( StretchImageProperty , value );
         }
 
-        public Visibility InfoVisibility
-        {
-            get => (Visibility) GetValue( InfoVisibilityProperty );
-            set => SetValue( InfoVisibilityProperty , value );
-        }
-
-        public Visibility StatisticsVisibility
-        {
-            get => (Visibility) GetValue( StatisticsVisibilityProperty );
-            set => SetValue( StatisticsVisibilityProperty , value );
-        }
-
         public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>( new ApplicationConfigurationProvider(ConfigurationProvider.Default.Configuration).GetConfiguration().VideoSources.Select( element => element.Uri ) );
 
         public MediaPlayerControl MediaPlayer { get => _mediaPlayer; }
+
 
 
 
@@ -172,6 +196,16 @@ namespace RabbitOM.Player
         private void OnToggleFullScreen( object sender , ExecutedRoutedEventArgs e )
         {
             DialogStyle.SetFullScreen( this , ! DialogStyle.GetFullScreen( this ) );
+        }
+
+        private void OnToggleMainMenu( object sender , ExecutedRoutedEventArgs e )
+        {
+            MainMenuVisibility = MainMenuVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void OnToggleBarAddress( object sender , ExecutedRoutedEventArgs e )
+        {
+            BarAddressVisibility = BarAddressVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void OnShowNetworkSettingsDialog( object sender , ExecutedRoutedEventArgs e )
