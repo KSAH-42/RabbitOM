@@ -28,15 +28,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Assets", "Assets", "{18F3B9
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Xml", "Xml", "{48314992-1774-4F55-BEF3-E4F6272F889E}"
 	ProjectSection(SolutionItems) = preProject
-		Resources\Xml\config-H264.xml = Resources\Xml\config-H264.xml
-		Resources\Xml\config-H265.xml = Resources\Xml\config-H265.xml
-		Resources\Xml\config-JPEG.xml = Resources\Xml\config-JPEG.xml
-		Resources\Xml\config.xml = Resources\Xml\config.xml
-		Resources\Xml\node-script.xml = Resources\Xml\node-script.xml
-		Resources\Xml\player-script.xml = Resources\Xml\player-script.xml
+		assets\Xml\config-H264.xml = assets\Xml\config-H264.xml
+		assets\Xml\config-H265.xml = assets\Xml\config-H265.xml
+		assets\Xml\config-JPEG.xml = assets\Xml\config-JPEG.xml
+		assets\Xml\config.xml = assets\Xml\config.xml
+		assets\Xml\node-script.xml = assets\Xml\node-script.xml
+		assets\Xml\player-script.xml = assets\Xml\player-script.xml
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Text", "Texts", "{7DCE2F71-5E10-4C96-B3DD-58C7CFD2A222}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Text", "Text", "{7DCE2F71-5E10-4C96-B3DD-58C7CFD2A222}"
 	ProjectSection(SolutionItems) = preProject
 		assets\Text\TheNext.txt = assets\Text\TheNext.txt
 		assets\Text\ToDo.txt = assets\Text\ToDo.txt

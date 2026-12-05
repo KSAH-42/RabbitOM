@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 namespace RabbitOM.Player
 {
 	using RabbitOM.Net.Rtsp;
+	using RabbitOM.Net.Rtsp.Clients;
 	using RabbitOM.Player.Configuration;
     using RabbitOM.Player.Controls;
 	using RabbitOM.Player.Data;
@@ -122,6 +123,54 @@ namespace RabbitOM.Player
         public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>( new ApplicationConfigurationProvider(ConfigurationProvider.Default.Configuration).GetConfiguration().VideoSources.Select( element => element.Uri ) );
 
         public MediaPlayerControl MediaPlayer { get => _mediaPlayer; }
+
+
+
+
+
+
+
+        public bool StartStreaming()
+        {
+            return StartStreaming( SelectedSource );
+        }
+
+        public bool StartStreaming( int sourceIndex )
+        {
+            return StartStreaming( Sources.ElementAtOrDefault( sourceIndex ) );
+        }
+
+        public bool StartStreaming( string source )
+        {
+            if ( ! RtspUri.TryParse( source , out RtspUri uri ) )
+            {
+                return false;
+            }
+
+            SelectedSource = source;
+
+            _mediaPlayer.Stop();
+
+            try
+            {
+                _mediaPlayer.Source = uri.ToString( true );
+                _mediaPlayer.UserName = uri.UserName;
+                _mediaPlayer.Password = uri.Password;
+
+                _mediaPlayer.Configure();
+                return _mediaPlayer.Play();
+            }
+            finally
+            {
+                StreamingStatus = _mediaPlayer.IsStarted;
+            }
+        }
+
+        public void StopStreaming()
+        {
+            _mediaPlayer.Stop();
+            StreamingStatus = false;
+        }
 
 
 
@@ -254,26 +303,17 @@ namespace RabbitOM.Player
 
         private void OnToggleStretch( object sender , ExecutedRoutedEventArgs e )
         {
-            StretchImage = StretchImage == Stretch.Fill
-                ? Stretch.Uniform
-                : Stretch.Fill
-                ;
+            StretchImage = StretchImage == Stretch.Fill ? Stretch.Uniform : Stretch.Fill ;
         }
 
         private void OnShowStatistics( object sender , ExecutedRoutedEventArgs e )
         {
-            StatisticsVisibility = StatisticsVisibility == Visibility.Visible 
-                ? Visibility.Collapsed
-                : Visibility.Visible
-                ;
+            StatisticsVisibility = StatisticsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible ;
         }
 
         private void OnShowInfo( object sender , ExecutedRoutedEventArgs e )
         {
-            InfoVisibility = InfoVisibility == Visibility.Visible
-                ? Visibility.Collapsed
-                : Visibility.Visible
-                ;
+            InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void OnCanSaveImage( object sender , CanExecuteRoutedEventArgs e )

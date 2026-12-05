@@ -1,4 +1,4 @@
-  elastic-recorder-front.exe : asp.net mvc 
+ elastic-recorder-front.exe : asp.net mvc 
  elastic-recorder-front-v1.exe
  elastic-recorder-front-v2.exe
  elastic-recorder-front-v2-custom.exe

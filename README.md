@@ -150,20 +150,41 @@ The following example show how to start stop streaming using ASP.NET KESTREL in 
 			
 			private void OnStartStreaming()
 			{
-				Window.StartStreamingCommand.Execute( null , Window );
+				Window.StartStreaming();
 			}
 			
 			private void OnStartStreaming( int streamNumber )
 			{
 				Window.SelectedSource = Window.Sources.ElementAtOrDefault( streamNumber ) ?? string.Empty;
 				Window.StopStreamingCommand.Execute( null , Window );
-				Window.StartStreamingCommand.Execute( null , Window );
+				Window.StartStreamingCommand.Execute( null , Window );				
 			}
 			
 			private void OnStopStreaming()
 			{
 				Window.StopStreamingCommand.Execute( null , Window );
 			}
+			
+			/* 
+			
+			Works on the latest version of media player, this method don't display messagebox if uri is invalid
+			
+			private void OnStartStreaming()
+			{
+				Window.StartStreaming();
+			}
+			
+			private void OnStartStreaming( int streamNumber )
+			{
+				Window.StartStreaming( streamNumber );
+			}
+			
+			private void OnStopStreaming()
+			{
+				Window.StopStreaming();
+			}
+			
+			*/
 		}
 	</code>
 </script>
