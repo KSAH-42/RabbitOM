@@ -253,16 +253,13 @@ namespace RabbitOM.Decoder.FFMpeg.Streaming.Media.Decoders
 
             fixed ( byte* rawBuffer = &buffer[0] )
             {
-                // normally, in this case, it's highly recommended to set to default _rawPacket->data as null after unpin/unfixed the buffer adress and calling ffmpeg.decode func using a try finally bloc, the reason come from that the compactor on the GC can change the address of the raw buffer
-                // and ffmpeg lib can manipulate a wrong buffer after leaving the scoped, the adress can changed and ffmpeg can manipulated a dangling pointer that can produce unescepted error.
-                // so the right approach is to force a clear on these members after...
-                // so here i don't do that because the overhead must be reduced and this member is not used elsewhere
-                // it's used only in this place
-	            _rawPacket->data = rawBuffer;
+                _rawPacket->data = rawBuffer;
 	            _rawPacket->size = buffer.Length;
 
                 var got_frame = 0;
                 var length = ffmpeg.avcodec_decode_video2( _context , _frame , &got_frame, _rawPacket );
+
+                _rawPacket->data = null;
 
                 // please take care, it's allowed that the returns value called length can be equal to zero
                 if ( length < 0 || got_frame == 0 )
