@@ -134,7 +134,7 @@ namespace RabbitOM.Player
 
         public MediaPlayerControl MediaPlayer
         {
-            get => _mediaPlayer; 
+            get => _mediaPlayer;
         }
 
 
@@ -226,6 +226,59 @@ namespace RabbitOM.Player
             InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
         }
 
+        public void ShowUrisDialog()
+        {
+            var dialog = new UrisDialog() { Owner = Window.GetWindow( this ) };
+
+            dialog.Uris.AddRange( Sources.Select( uri => new UriInfo() { Value = uri } ) );
+
+            if (dialog.ShowDialog() == true )
+            {
+                var selectedUri = SelectedSource;
+
+                Sources.Clear();
+                Sources.AddRange( dialog.Uris.Select( uri => uri.Value ) );
+                SelectedSource = Sources.Contains( selectedUri ) ? selectedUri : Sources.FirstOrDefault();
+            }
+        }
+
+        public void ShowAboutDialog()
+        {
+            var dialog = new AboutDialog() { Owner = Window.GetWindow( this ) };
+
+            dialog.ShowDialog();
+        }
+
+        public void ShowNetworkSettingsDialog()
+        {
+            var dialog = new NetworkSettingsDialog() { Owner = Window.GetWindow( this ) };
+
+            if ( dialog.ShowDialog() == true )
+            {
+                if ( dialog.UseUdpTransport )
+                {
+                    _mediaPlayer.Transport = new UdpMediaPlayerTransport() { Port = dialog.Port };
+                }
+                else if ( dialog.UseMulticastTransport )
+                {
+                    _mediaPlayer.Transport = new MulticastMediaPlayerTransport() { Port = dialog.Port , IPAddress = dialog.IPAddress };
+                }
+                else
+                {
+                    _mediaPlayer.Transport = new TcpMediaPlayerTransport();
+                }
+            }
+        }
+
+        public void ShowSaveImageDialog()
+        {
+            var dialog = new SaveImageDialog() { Owner = Window.GetWindow( this ) };
+
+            dialog.Source = _mediaPlayer.GetImage() as BitmapSource;
+
+            dialog.TakeSnasphot();
+            dialog.ShowDialog();
+        }
 
 
 
@@ -335,56 +388,22 @@ namespace RabbitOM.Player
 
         private void OnSaveImage( object sender , ExecutedRoutedEventArgs e )
         {
-            var dialog = new SaveImageDialog() { Owner = Window.GetWindow( this ) };
-
-            dialog.Source = _mediaPlayer.GetImage() as BitmapSource;
-
-            dialog.TakeSnasphot();
-            dialog.ShowDialog();
+            ShowSaveImageDialog();
         }
 
         private void OnShowNetworkSettingsDialog( object sender , ExecutedRoutedEventArgs e )
         {
-            var dialog = new NetworkSettingsDialog() { Owner = Window.GetWindow( this ) };
-
-            if ( dialog.ShowDialog() == true )
-            {
-                if ( dialog.UseUdpTransport )
-                {
-                    _mediaPlayer.Transport = new UdpMediaPlayerTransport() { Port = dialog.Port };
-                }
-                else if ( dialog.UseMulticastTransport )
-                {
-                    _mediaPlayer.Transport = new MulticastMediaPlayerTransport() { Port = dialog.Port , IPAddress = dialog.IPAddress };
-                }
-                else
-                {
-                    _mediaPlayer.Transport = new TcpMediaPlayerTransport();
-                }
-            }
+            ShowNetworkSettingsDialog();
         }
 
         private void OnShowUrisDialog( object sender , ExecutedRoutedEventArgs e )
         {
-            var dialog = new UrisDialog() { Owner = Window.GetWindow( this ) };
-
-            dialog.Uris.AddRange( Sources.Select( uri => new UriInfo() { Value = uri } ) );
-
-            if (dialog.ShowDialog() == true )
-            {
-                var selectedUri = SelectedSource;
-
-                Sources.Clear();
-                Sources.AddRange( dialog.Uris.Select( uri => uri.Value ) );
-                SelectedSource = Sources.Contains( selectedUri ) ? selectedUri : Sources.FirstOrDefault();
-            }
+            ShowUrisDialog();
         }
 
         private void OnShowAboutDialog( object sender , ExecutedRoutedEventArgs e )
         {
-            var dialog = new AboutDialog() { Owner = Window.GetWindow( this ) };
-
-            dialog.ShowDialog();
+            ShowAboutDialog();
         }
 
         private void OnFocus( object sender , ExecutedRoutedEventArgs e )
