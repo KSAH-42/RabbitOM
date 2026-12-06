@@ -185,6 +185,15 @@ namespace RabbitOM.Player
             StreamingStatus = false;
         }
 
+        public bool IsFullScreen()
+        {
+            return DialogStyle.GetFullScreen( this );
+        }
+
+        public void FullScreen( bool isFullScreen )
+        {
+            DialogStyle.SetFullScreen( this , isFullScreen );
+        }
 
 
 
@@ -258,7 +267,7 @@ namespace RabbitOM.Player
 
         private void OnToggleFullScreen( object sender , ExecutedRoutedEventArgs e )
         {
-            DialogStyle.SetFullScreen( this , ! DialogStyle.GetFullScreen( this ) );
+            FullScreen( ! IsFullScreen() );
         }
 
         private void OnToggleMainMenu( object sender , ExecutedRoutedEventArgs e )
