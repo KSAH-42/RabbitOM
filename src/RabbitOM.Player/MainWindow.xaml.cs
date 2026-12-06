@@ -29,6 +29,8 @@ namespace RabbitOM.Player
 
 
 
+
+
         public MainWindow()
         {
             InitializeComponent();
@@ -56,6 +58,9 @@ namespace RabbitOM.Player
 
 
 
+
+
+
         public RoutedCommand ToggleFullScreenCommand { get; } = new RoutedCommand();
         public RoutedCommand ToggleMainMenuCommand { get; } = new RoutedCommand();
         public RoutedCommand ToggleBarAddressCommand { get; } = new RoutedCommand();
@@ -74,6 +79,9 @@ namespace RabbitOM.Player
         public RoutedCommand StretchCommand { get; } = new RoutedCommand();
         public RoutedCommand TabNextCommand { get; } = new RoutedCommand();
         public RoutedCommand ToggleStartScriptCommand { get; } = new RoutedCommand();
+
+
+
 
 
 
@@ -120,9 +128,14 @@ namespace RabbitOM.Player
             set => SetValue( StretchImageProperty , value );
         }
 
-        public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>( new ApplicationConfigurationProvider(ConfigurationProvider.Default.Configuration).GetConfiguration().VideoSources.Select( element => element.Uri ) );
+        public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>(
+            new ApplicationConfigurationProvider(ConfigurationProvider.Default.Configuration)
+                .GetConfiguration().VideoSources.Select( element => element.Uri ) );
 
-        public MediaPlayerControl MediaPlayer { get => _mediaPlayer; }
+        public MediaPlayerControl MediaPlayer
+        {
+            get => _mediaPlayer; 
+        }
 
 
 
@@ -171,6 +184,8 @@ namespace RabbitOM.Player
             _mediaPlayer.Stop();
             StreamingStatus = false;
         }
+
+
 
 
 
@@ -238,8 +253,7 @@ namespace RabbitOM.Player
 
         private void OnStopStreaming( object sender , ExecutedRoutedEventArgs e )
         {
-            _mediaPlayer.Stop();
-            StreamingStatus = false;
+            StopStreaming();
         }
 
         private void OnToggleFullScreen( object sender , ExecutedRoutedEventArgs e )
@@ -255,6 +269,36 @@ namespace RabbitOM.Player
         private void OnToggleBarAddress( object sender , ExecutedRoutedEventArgs e )
         {
             BarAddressVisibility = BarAddressVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void OnToggleStretch( object sender , ExecutedRoutedEventArgs e )
+        {
+            StretchImage = StretchImage == Stretch.Fill ? Stretch.Uniform : Stretch.Fill ;
+        }
+
+        private void OnShowStatistics( object sender , ExecutedRoutedEventArgs e )
+        {
+            StatisticsVisibility = StatisticsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible ;
+        }
+
+        private void OnShowInfo( object sender , ExecutedRoutedEventArgs e )
+        {
+            InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void OnCanSaveImage( object sender , CanExecuteRoutedEventArgs e )
+        {
+            e.CanExecute = _mediaPlayer.GetImage() is BitmapSource;
+        }
+
+        private void OnSaveImage( object sender , ExecutedRoutedEventArgs e )
+        {
+            var dialog = new SaveImageDialog() { Owner = Window.GetWindow( this ) };
+
+            dialog.Source = _mediaPlayer.GetImage() as BitmapSource;
+
+            dialog.TakeSnasphot();
+            dialog.ShowDialog();
         }
 
         private void OnShowNetworkSettingsDialog( object sender , ExecutedRoutedEventArgs e )
@@ -301,36 +345,6 @@ namespace RabbitOM.Player
             dialog.ShowDialog();
         }
 
-        private void OnToggleStretch( object sender , ExecutedRoutedEventArgs e )
-        {
-            StretchImage = StretchImage == Stretch.Fill ? Stretch.Uniform : Stretch.Fill ;
-        }
-
-        private void OnShowStatistics( object sender , ExecutedRoutedEventArgs e )
-        {
-            StatisticsVisibility = StatisticsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible ;
-        }
-
-        private void OnShowInfo( object sender , ExecutedRoutedEventArgs e )
-        {
-            InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        private void OnCanSaveImage( object sender , CanExecuteRoutedEventArgs e )
-        {
-            e.CanExecute = _mediaPlayer.GetImage() is BitmapSource;
-        }
-
-        private void OnSaveImage( object sender , ExecutedRoutedEventArgs e )
-        {
-            var dialog = new SaveImageDialog() { Owner = Window.GetWindow( this ) };
-
-            dialog.Source = _mediaPlayer.GetImage() as BitmapSource;
-
-            dialog.TakeSnasphot();
-            dialog.ShowDialog();
-        }
-
         private void OnFocus( object sender , ExecutedRoutedEventArgs e )
         {
             var source = e.Parameter as UIElement;
@@ -359,6 +373,9 @@ namespace RabbitOM.Player
                 _scriptEditor.RunScript();
             }
         }
+
+
+
 
         private static void OnStretchImageChanged( DependencyObject sender , DependencyPropertyChangedEventArgs e )
         {
