@@ -5,7 +5,7 @@
 ![Player](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/RabbitOM.Home.png)
 Copyright Kader SAHNINE, commercial usage are allowed
 
-Follow this link to download the OFFICIAL binaries: https://github.com/KSAH-42/RabbitOM/releases
+Follow this link to download the official binaries: https://github.com/KSAH-42/RabbitOM/releases
 
 # Main features
 
