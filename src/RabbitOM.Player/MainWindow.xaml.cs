@@ -195,6 +195,11 @@ namespace RabbitOM.Player
             DialogStyle.SetFullScreen( this , isFullScreen );
         }
 
+        public void ToggleFullScreen()
+        {
+            FullScreen( ! IsFullScreen() );
+        }
+
 
 
 
@@ -267,7 +272,7 @@ namespace RabbitOM.Player
 
         private void OnToggleFullScreen( object sender , ExecutedRoutedEventArgs e )
         {
-            FullScreen( ! IsFullScreen() );
+            ToggleFullScreen();
         }
 
         private void OnToggleMainMenu( object sender , ExecutedRoutedEventArgs e )
