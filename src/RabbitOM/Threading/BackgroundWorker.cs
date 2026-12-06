@@ -56,6 +56,16 @@ namespace RabbitOM.Threading
 
         public bool Start( Action action )
         {
+            return InternalStart( action , null );
+        }
+
+        public bool StartInSTA( Action action )
+        {
+            return InternalStart( action , ApartmentState.STA );
+        }
+
+        private bool InternalStart( Action action , ApartmentState? threadingApartement )
+        {
             if ( action == null )
             {
                 throw new ArgumentNullException( nameof( action ) );
@@ -76,10 +86,15 @@ namespace RabbitOM.Threading
                         IsBackground = true  ,
                     };
 
+                    if ( threadingApartement.HasValue && ! thread.TrySetApartmentState( threadingApartement.Value ) )
+                    {
+                        return false;
+                    }
+
                     thread.Start( action );
 
                     _thread = thread;
-                    
+
                     _startHandle.TrySet();
 
                     return true;

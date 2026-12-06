@@ -31,6 +31,7 @@ namespace RabbitOM.Player.Controls
         public static readonly DependencyProperty IsStartedProperty = DependencyProperty.Register( nameof(IsStarted) , typeof(bool) , typeof(MediaPlayerControl) , new PropertyMetadata( false ) );
 
 
+        private readonly Host _host;
         private readonly VideoSource _videoSource;
         private readonly ObservableCollection<ErrorInfo> _errors;
 
@@ -45,6 +46,7 @@ namespace RabbitOM.Player.Controls
 
             Transport = new TcpMediaPlayerTransport();
             _errors = new ObservableCollection<ErrorInfo>();
+            _host = new Host( this );
             _videoSource = new VideoSource( this );
         }
 
@@ -228,6 +230,7 @@ namespace RabbitOM.Player.Controls
         {
             _videoSource.Dispose();
             _statistics.Dispose();
+            _host.Dispose();
         }
 
 
