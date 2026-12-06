@@ -143,6 +143,7 @@ namespace RabbitOM.Player
 
 
 
+
         public bool StartStreaming()
         {
             return StartStreaming( SelectedSource );
@@ -199,6 +200,33 @@ namespace RabbitOM.Player
         {
             FullScreen( ! IsFullScreen() );
         }
+
+        public void ToggleMainMenu()
+        {
+            MainMenuVisibility = MainMenuVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        public void ToggleBarAddress()
+        {
+            BarAddressVisibility = BarAddressVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        public void ToggleImageStretch()
+        {
+            StretchImage = StretchImage == Stretch.Fill ? Stretch.Uniform : Stretch.Fill ;
+        }
+
+        public void ToggleStatistics()
+        {
+            StatisticsVisibility = StatisticsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible ;
+        }
+
+        public void ToggleStreamInfo()
+        {
+            InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+
 
 
 
@@ -277,27 +305,27 @@ namespace RabbitOM.Player
 
         private void OnToggleMainMenu( object sender , ExecutedRoutedEventArgs e )
         {
-            MainMenuVisibility = MainMenuVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            ToggleMainMenu();
         }
 
         private void OnToggleBarAddress( object sender , ExecutedRoutedEventArgs e )
         {
-            BarAddressVisibility = BarAddressVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            ToggleBarAddress();
         }
 
         private void OnToggleStretch( object sender , ExecutedRoutedEventArgs e )
         {
-            StretchImage = StretchImage == Stretch.Fill ? Stretch.Uniform : Stretch.Fill ;
+            ToggleImageStretch();
         }
 
         private void OnShowStatistics( object sender , ExecutedRoutedEventArgs e )
         {
-            StatisticsVisibility = StatisticsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible ;
+            ToggleStatistics();
         }
 
         private void OnShowInfo( object sender , ExecutedRoutedEventArgs e )
         {
-            InfoVisibility = InfoVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            ToggleStreamInfo();
         }
 
         private void OnCanSaveImage( object sender , CanExecuteRoutedEventArgs e )
