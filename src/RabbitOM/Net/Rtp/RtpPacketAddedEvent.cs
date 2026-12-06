@@ -2,9 +2,9 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public struct RtpPacketAddedEventArgs
+    public struct RtpPacketAddedEvent
     {
-        public RtpPacketAddedEventArgs( RtpPacket packet  )
+        public RtpPacketAddedEvent( RtpPacket packet  )
         {
             Packet = packet ?? throw new ArgumentNullException( nameof( packet ) );
         }

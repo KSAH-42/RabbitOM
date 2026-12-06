@@ -2,14 +2,14 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public struct RtpPacketAddingEventArgs
+    public struct RtpPacketAddingEvent
     {
-        public RtpPacketAddingEventArgs( RtpPacket packet  )
+        public RtpPacketAddingEvent( RtpPacket packet  )
             : this ( packet , true )
         {
         }
 
-        public RtpPacketAddingEventArgs( RtpPacket packet , bool canContinue )
+        public RtpPacketAddingEvent( RtpPacket packet , bool canContinue )
         {
             Packet = packet ?? throw new ArgumentNullException( nameof( packet ) );
             CanContinue = canContinue;

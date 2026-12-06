@@ -4,7 +4,7 @@ namespace RabbitOM.Net.Rtp.Pcm
 {
     public class L24SampleBuilder : RtpSampleBuilder
     {
-        protected override void OnPacketAdding( RtpPacketAddingEventArgs e )
+        protected override void OnPacketAdding( RtpPacketAddingEvent e )
         {
             base.OnPacketAdding( e );
 

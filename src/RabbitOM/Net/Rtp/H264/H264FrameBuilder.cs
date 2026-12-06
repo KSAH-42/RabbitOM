@@ -50,27 +50,27 @@ namespace RabbitOM.Net.Rtp.H264
             base.Dispose( disposing );
         }
 
-        protected override void OnCleared( RtpClearedEventArgs e )
+        protected override void OnCleared( RtpClearedEvent e )
         {
             _frameFactory.Clear();
 
             base.OnCleared( e );
         }
 
-        protected override void OnPacketAdding( RtpPacketAddingEventArgs e )
+        protected override void OnPacketAdding( RtpPacketAddingEvent e )
         {
             base.OnPacketAdding( e );
 
             e.CanContinue &= RtpPacket.IsDynamicType( e.Packet );
         }
 
-        protected override void OnSequenceCompleted( RtpSequenceEventArgs e )
+        protected override void OnSequenceCompleted( RtpSequenceEvent e )
         {
             base.OnSequenceCompleted( e );
 
             if ( _frameFactory.TryCreateFrame( e.Packets , out var frame ) )
             {
-                OnMediaBuilded( new RtpMediaBuildedEventArgs( frame ) );
+                OnMediaBuilded( new RtpMediaBuildedEvent( frame ) );
             }
         }
     }

@@ -2,9 +2,9 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public struct RtpMediaBuildedEventArgs
+    public struct RtpMediaBuildedEvent
     {
-        public RtpMediaBuildedEventArgs( RtpMediaElement element )
+        public RtpMediaBuildedEvent( RtpMediaElement element )
         {
             MediaElement = element ?? throw new ArgumentNullException( nameof( element ) );
         }

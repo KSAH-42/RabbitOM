@@ -4,15 +4,15 @@ namespace RabbitOM.Net.Rtp
 {
     public interface IMediaBuilder
     {
-        event EventHandler<RtpPacketAddingEventArgs> PacketAdding;
+        event EventHandler<RtpPacketAddingEvent> PacketAdding;
 
-        event EventHandler<RtpPacketAddedEventArgs> PacketAdded;
+        event EventHandler<RtpPacketAddedEvent> PacketAdded;
 
-        event EventHandler<RtpPacketsLostEventArgs> PacketsLost;
+        event EventHandler<RtpPacketsLostEvent> PacketsLost;
 
-        event EventHandler<RtpMediaBuildedEventArgs> MediaBuilded;
+        event EventHandler<RtpMediaBuildedEvent> MediaBuilded;
 
-        event EventHandler<RtpClearedEventArgs> Cleared;
+        event EventHandler<RtpClearedEvent> Cleared;
 
 
 

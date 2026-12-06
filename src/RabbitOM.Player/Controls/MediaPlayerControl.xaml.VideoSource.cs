@@ -238,12 +238,12 @@ namespace RabbitOM.Player.Controls
                 }
             }
 
-            private void OnRtpPacketsLost( object sender , RtpPacketsLostEventArgs e )
+            private void OnRtpPacketsLost( object sender , RtpPacketsLostEvent e )
             {
                 _datasource.AddPacketsLost( e.NumberOfPacketLost );
             }
 
-            private void OnRtpFrameBuilded( object sender , RtpMediaBuildedEventArgs e )
+            private void OnRtpFrameBuilded( object sender , RtpMediaBuildedEvent e )
             {
                 if ( ! _decoder.IsOpened )
                 {

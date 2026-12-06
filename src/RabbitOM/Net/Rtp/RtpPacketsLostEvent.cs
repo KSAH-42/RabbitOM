@@ -2,9 +2,9 @@
 
 namespace RabbitOM.Net.Rtp
 {
-    public struct RtpPacketsLostEventArgs
+    public struct RtpPacketsLostEvent
     {
-        public RtpPacketsLostEventArgs( int numberOfPacketLost  )
+        public RtpPacketsLostEvent( int numberOfPacketLost  )
         {
             if ( numberOfPacketLost < 0 )
             {
