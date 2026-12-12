@@ -3,8 +3,9 @@
 [![Build](https://github.com/KSAH-42/RabbitOM/actions/workflows/dotnet-desktop.yml/badge.svg)](https://github.com/KSAH-42/RabbitOM/actions/workflows/dotnet-desktop.yml)
 
 ![Player](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/RabbitOM.Home.png)
+Copyright Kader SAHNINE
 
-## Copyright Kader SAHNINE - Experimental Project for ip security cameras
+# Experimental Project for ip security cameras
 
 Follow this link to download the official binaries: https://github.com/KSAH-42/RabbitOM/releases
 
