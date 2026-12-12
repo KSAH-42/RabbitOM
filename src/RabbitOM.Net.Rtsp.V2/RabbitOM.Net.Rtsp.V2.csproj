@@ -14,7 +14,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\RabbitOM\RabbitOM.csproj" />
+    <ProjectReference Include="..\RabbitOM\RabbitOM.csproj" />
   </ItemGroup>
-
+  
 </Project>
