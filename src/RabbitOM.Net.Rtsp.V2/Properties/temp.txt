@@ -1,0 +1,30 @@
+// use single connection
+interface IRtspClient : IDisposable
+{
+	void Open();
+	void Close();
+	…. Options( ... );
+	…. Describe( ... );
+
+}
+
+
+public abstract class RtspClient : IRtspClient
+{
+}
+
+// add assembly RabbitOM.Net.Rtsp.V2Async.dll
+// and finaly add:
+// RabbitOM.Net.Rtsp.dll
+// RabbitOM.Net.Rtsp.Asynch.dll
+
+// use connection pool
+interface IRtspClientAsync : IDisposableAsync 
+{
+	…. OptionsAsync( ... );
+	…. DescribeAsync( ... );
+}
+
+public abstract class RtspClientAsync : IRtspClientAsync // , with RtspClient ???
+{
+}
