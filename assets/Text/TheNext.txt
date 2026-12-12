@@ -1,3 +1,23 @@
+version: 2.5
+RabbitOM.dll
+RabbitOM.Avalon.Codecs.dll
+RabbitOM.Avalon.Codecs.FFmpeg.dll
+RabbitOM.Avalon.Data.dll
+RabbitOM.Avalon.Controls.dll
+RabbitOM.Net.Rtcp.dll
+RabbitOM.Net.Rtsp.dll
+RabbitOM.Net.Rtsp.V2.dll
+RabbitOM.Net.Rtp.dll
+RabbitOM.Net.Rtp.H264.dll
+RabbitOM.Net.Rtp.H265.dll
+RabbitOM.Net.Rtp.H266.dll
+RabbitOM.Net.Rtp.Jpeg.dll
+RabbitOM.Net.Rtp.Pcm.dll
+RabbitOM.Net.Sdp.dll
+RabbitOM.Threading.dll
+
+
+
  elastic-recorder-front.exe : asp.net mvc 
  elastic-recorder-front-v1.exe
  elastic-recorder-front-v2.exe
