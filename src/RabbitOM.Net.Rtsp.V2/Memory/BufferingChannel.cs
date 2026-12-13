@@ -1,14 +1,17 @@
 ﻿using System;
-using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Threading;
+
+#pragma warning disable CS0169
 
 namespace RabbitOM.Net.RtspV2.Memory
 {
     public sealed class BufferingChannel : IDisposable
     {
-        private readonly IAllocator _allocator;
-        private readonly ConcurrentQueue<byte> _queue;
+        private readonly object _lock;
+        private readonly Queue<byte> _queue;
         private readonly int _maximum;
+        private readonly IAllocator _allocator;
 
 
 
@@ -64,3 +67,5 @@ namespace RabbitOM.Net.RtspV2.Memory
         }
     }
 }
+
+#pragma warning restore CS0169

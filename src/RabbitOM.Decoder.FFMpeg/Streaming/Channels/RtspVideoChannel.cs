@@ -1,4 +1,6 @@
-﻿namespace RabbitOM.Decoder.FFMpeg.Streaming.Channels
+﻿#pragma warning disable CS8622
+
+namespace RabbitOM.Decoder.FFMpeg.Streaming.Channels
 {
 	using RabbitOM.Net.Rtp;
     using RabbitOM.Net.Rtp.H264;
@@ -194,3 +196,5 @@
 		}
 	}
 }
+
+#pragma warning restore CS8622
