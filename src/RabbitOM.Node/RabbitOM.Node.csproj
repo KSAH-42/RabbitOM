@@ -22,6 +22,8 @@
 		<PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" Version="4.8.0" />
 	</ItemGroup>
 	<ItemGroup>
+	  <ProjectReference Include="..\RabbitOM.Net.Rtsp\RabbitOM.Net.Rtsp.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Sdp\RabbitOM.Net.Sdp.csproj" />
 	  <ProjectReference Include="..\RabbitOM\RabbitOM.csproj" />
 	</ItemGroup>
 </Project>

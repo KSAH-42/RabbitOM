@@ -11,4 +11,15 @@
 		<Deterministic>false</Deterministic>
 		<PlatformTarget>AnyCPU</PlatformTarget>
 	</PropertyGroup>
+	<ItemGroup>
+	  <Folder Include="Net\Rtcp\" />
+	  <Folder Include="Net\Rtp\H264\" />
+	  <Folder Include="Net\Rtp\H265\" />
+	  <Folder Include="Net\Rtp\H266\" />
+	  <Folder Include="Net\Rtp\Jpeg\" />
+	  <Folder Include="Net\Rtp\Pcm\" />
+	  <Folder Include="Net\Rtsp\" />
+	  <Folder Include="Net\Sdp\" />
+	  <Folder Include="Threading\" />
+	</ItemGroup>
 </Project>

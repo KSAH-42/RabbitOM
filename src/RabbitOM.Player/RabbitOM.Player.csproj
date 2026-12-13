@@ -46,6 +46,15 @@
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 	<ItemGroup>
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H264\RabbitOM.Net.Rtp.H264.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H265\RabbitOM.Net.Rtp.H265.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H266\RabbitOM.Net.Rtp.H266.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp.Jpeg\RabbitOM.Net.Rtp.Jpeg.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp.Pcm\RabbitOM.Net.Rtp.Pcm.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtp\RabbitOM.Net.Rtp.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Rtsp\RabbitOM.Net.Rtsp.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Net.Sdp\RabbitOM.Net.Sdp.csproj" />
+	  <ProjectReference Include="..\RabbitOM.Threading\RabbitOM.Threading.csproj" />
 	  <ProjectReference Include="..\RabbitOM\RabbitOM.csproj" />
 	</ItemGroup>
 	<Target Name="CopyFFmpegNative" AfterTargets="Restore;Build">
