@@ -15,13 +15,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{ACC198AE-5
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM", "src\RabbitOM\RabbitOM.csproj", "{353A7A14-1085-4FD1-B0EF-02499276571D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Codecs", "src\RabbitOM.Codecs\RabbitOM.Codecs.csproj", "{F07E5197-9488-43DD-95C4-352E94B3307A}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Codecs.FFMpeg", "src\RabbitOM.Codecs.FFMpeg\RabbitOM.Codecs.FFMpeg.csproj", "{AD81CC16-EB42-4A19-9281-EE823DB98A8A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Avalon.Controls", "src\RabbitOM.Avalon.Controls\RabbitOM.Avalon.Controls.csproj", "{5335EBDA-C1C6-43F7-8102-3841FB40D44C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Cli", "src\RabbitOM.Cli\RabbitOM.Cli.csproj", "{8445AE4D-957E-4E6B-A138-3FC8D7FBA122}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Media.Codecs", "src\RabbitOM.Media.Codecs\RabbitOM.Media.Codecs.csproj", "{F07E5197-9488-43DD-95C4-352E94B3307A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Media.Codecs.FFMpeg", "src\RabbitOM.Media.Codecs.FFMpeg\RabbitOM.Media.Codecs.FFMpeg.csproj", "{AD81CC16-EB42-4A19-9281-EE823DB98A8A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Net.Http", "src\RabbitOM.Net.Http\RabbitOM.Net.Http.csproj", "{8E91DF77-F9FC-48C3-9DF0-3F24F501093B}"
 EndProject
