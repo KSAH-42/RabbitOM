@@ -26,7 +26,7 @@ namespace RabbitOM.Net.RtspV2
 
         public IChannelFactory ChannelFactory { get; }
 
-        public Allocator Allocator { get; }
+        public IAllocator Allocator { get; }
 
         public ILogger Logger { get; }
 
