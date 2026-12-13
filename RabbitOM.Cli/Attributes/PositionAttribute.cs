@@ -1,0 +1,15 @@
+﻿using System;
+
+namespace RabbitOM.Cli
+{
+    [AttributeUsage( AttributeTargets.Property , AllowMultiple = false ) ]
+    public sealed class PositionAttribute : Attribute
+    {
+        public PositionAttribute( int value )
+        {
+            Value = value;
+        }
+
+        public int Value { get; }
+    }
+}
