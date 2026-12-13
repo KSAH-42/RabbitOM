@@ -32,16 +32,6 @@ Follow this link to download the official binaries: https://github.com/KSAH-42/R
 * Reduce memory copy when using large memory blocks by using System.ArraySegment<byte> in order to minimize the usage of System.Buffer.BlockCopy
 * Force the creation of ports used for receiving packets in case if the ports are temporaly used by some others applications or even block by the windows firewall.
 
-# Next arrivals:
-
-* Adding SRTP support 
-* Adding a CLI on the media player
-* Adding the new RTSP Client 
-* Adding new RTSP receivers
-* Adding RTCP layer 
-* Onvif
-* Adding the Replay feature
-
 # About the actual rtsp client and how to receive packets ?
 
 ~~~~C#
