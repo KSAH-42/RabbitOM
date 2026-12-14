@@ -18,9 +18,5 @@ namespace RabbitOM.Cli
         {
             throw new NotImplementedException();
         }
-
-        public void Dispose()
-        {
-        }
     }
 }

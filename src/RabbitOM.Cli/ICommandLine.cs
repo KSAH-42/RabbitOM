@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Cli
 {
-    public interface ICommandLine : IDisposable
+    public interface ICommandLine
     {
         ICommandLine AddHandler<TCommand>( ICommandHandler<TCommand> handler ) where TCommand : Command;
 
