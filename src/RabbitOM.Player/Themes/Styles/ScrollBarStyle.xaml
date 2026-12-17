@@ -81,7 +81,7 @@
                             <Setter Property="Opacity" TargetName="Grid" Value="0.1"/>
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
-                            <Setter TargetName="PressedRectangle" Property="Rectangle.Fill" Value="White" />
+							<Setter TargetName="PressedRectangle" Property="Rectangle.Fill" Value="#E6625252" />
                             <Setter TargetName="PressedRectangle" Property="Stroke" Value="#FF272727" />
                         </Trigger>
                     </ControlTemplate.Triggers>
