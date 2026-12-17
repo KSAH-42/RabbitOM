@@ -222,8 +222,8 @@
     <Style TargetType="{x:Type ContextMenu}">
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="white"/>
-        <Setter Property="BorderBrush" Value="#DF000000" />
-		<Setter Property="Background" Value="#BF212124"/>
+		<Setter Property="BorderBrush" Value="#F0000000" />
+		<Setter Property="Background" Value="#F0212124"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="SnapsToDevicePixels" Value="True" />
