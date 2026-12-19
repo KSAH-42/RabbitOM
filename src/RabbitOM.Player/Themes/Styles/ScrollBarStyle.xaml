@@ -67,14 +67,14 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Grid x:Name="Grid">
-						<Rectangle  HorizontalAlignment="Center" x:Name="HoverRectangle"   Width="11" VerticalAlignment="Stretch" Height="Auto" RadiusX="9" RadiusY="9"  Opacity="1" MinHeight="10" Stroke="#FF171717" StrokeThickness="1" Fill="#FFCCC9C9" />
-						<Rectangle  HorizontalAlignment="Center" x:Name="PressedRectangle" Width="11" VerticalAlignment="Stretch" Height="Auto" RadiusX="9" RadiusY="9"  Opacity="1" MinHeight="10" Stroke="#FF171717" StrokeThickness="1" Fill="#FF171717" />
+						<Rectangle  HorizontalAlignment="Center" x:Name="HoverRectangle"   Width="11" VerticalAlignment="Stretch" Height="Auto" RadiusX="2" RadiusY="2"  Opacity="1" MinHeight="10" Stroke="#FF171717" StrokeThickness="1" Fill="#FFCCC9C9" />
+						<Rectangle  HorizontalAlignment="Center" x:Name="PressedRectangle" Width="11" VerticalAlignment="Stretch" Height="Auto" RadiusX="2" RadiusY="2"  Opacity="1" MinHeight="10" Stroke="#FF171717" StrokeThickness="1" Fill="#FF171717" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True" />
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="PressedRectangle" Property="Rectangle.Fill" Value="#FF292929" />
-                            <Setter TargetName="PressedRectangle" Property="Stroke" Value="DarkGray" >
+							<Setter TargetName="PressedRectangle" Property="Stroke" Value="#FFCCC9C9" >
                             </Setter>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False" >
@@ -82,7 +82,7 @@
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
 							<Setter TargetName="PressedRectangle" Property="Rectangle.Fill" Value="#E6625252" />
-                            <Setter TargetName="PressedRectangle" Property="Stroke" Value="#FF272727" />
+							<Setter TargetName="PressedRectangle" Property="Stroke" Value="#FFCCC9C9" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
