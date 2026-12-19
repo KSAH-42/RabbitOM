@@ -165,12 +165,12 @@ namespace RabbitOM.Decoder.FFMpeg.Streaming.Channels
             }
         }
 
-        private void OnRtpPacketsLost( object sender , RtpPacketsLostEvent e )
+        private void OnRtpPacketsLost( object sender , RtpPacketsLostValueEventArgs e )
         {
             _metricsUpdater.AddPacketsLost( e.NumberOfPacketLost );
         }
 
-        private void OnRtpFrameBuilded( object sender , RtpMediaBuildedEvent e )
+        private void OnRtpFrameBuilded( object sender , RtpMediaBuildedValueEventArgs e )
         {
             if ( ! _decoder.IsOpened )
             {

@@ -4,15 +4,15 @@ namespace RabbitOM.Net.Rtp
 {
     public abstract class RtpSampleBuilder : IMediaBuilder , IDisposable
     {
-        public event EventHandler<RtpPacketAddingEvent> PacketAdding;
+        public event EventHandler<RtpPacketAddingValueEventArgs> PacketAdding;
 
-        public event EventHandler<RtpPacketAddedEvent> PacketAdded;
+        public event EventHandler<RtpPacketAddedValueEventArgs> PacketAdded;
 
-        public event EventHandler<RtpPacketsLostEvent> PacketsLost;
+        public event EventHandler<RtpPacketsLostValueEventArgs> PacketsLost;
 
-        public event EventHandler<RtpMediaBuildedEvent> MediaBuilded;
+        public event EventHandler<RtpMediaBuildedValueEventArgs> MediaBuilded;
 
-        public event EventHandler<RtpClearedEvent> Cleared;
+        public event EventHandler Cleared;
 
 
 
@@ -29,7 +29,7 @@ namespace RabbitOM.Net.Rtp
                 throw new ArgumentNullException( nameof( packet ) );
             }
 
-            var addingPacket = new RtpPacketAddingEvent( packet );
+            var addingPacket = new RtpPacketAddingValueEventArgs( packet );
 
             OnPacketAdding( addingPacket );
 
@@ -38,7 +38,7 @@ namespace RabbitOM.Net.Rtp
                 return;
             }
 
-            OnPacketAdded( new RtpPacketAddedEvent( packet ) );
+            OnPacketAdded( new RtpPacketAddedValueEventArgs( packet ) );
 
             var mediaSample = CreateMediaSample( packet );
 
@@ -47,12 +47,12 @@ namespace RabbitOM.Net.Rtp
                 return;
             }
 
-            OnMediaBuilded( new RtpMediaBuildedEvent( mediaSample ) );
+            OnMediaBuilded( new RtpMediaBuildedValueEventArgs( mediaSample ) );
         }
 
         public void Clear()
         {
-            OnCleared( RtpClearedEvent.Default );
+            OnCleared( EventArgs.Empty );
         }
 
         public void Dispose()
@@ -82,27 +82,27 @@ namespace RabbitOM.Net.Rtp
 
 
 
-        protected virtual void OnPacketAdding( RtpPacketAddingEvent e )
+        protected virtual void OnPacketAdding( RtpPacketAddingValueEventArgs e )
         {
             PacketAdding?.TryInvoke( this , e );
         }
 
-        protected virtual void OnPacketAdded( RtpPacketAddedEvent e )
+        protected virtual void OnPacketAdded( RtpPacketAddedValueEventArgs e )
         {
             PacketAdded?.TryInvoke( this , e );
         }
 
-        protected virtual void OnPacketsLost( RtpPacketsLostEvent e )
+        protected virtual void OnPacketsLost( RtpPacketsLostValueEventArgs e )
         {
             PacketsLost?.TryInvoke( this , e );
         }
 
-        protected virtual void OnMediaBuilded( RtpMediaBuildedEvent e )
+        protected virtual void OnMediaBuilded( RtpMediaBuildedValueEventArgs e )
         {
             MediaBuilded?.TryInvoke( this , e );
         }
 
-        protected virtual void OnCleared( RtpClearedEvent e )
+        protected virtual void OnCleared( EventArgs e )
         {
             Cleared?.TryInvoke( this , e );
         }

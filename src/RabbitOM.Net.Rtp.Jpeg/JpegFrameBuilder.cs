@@ -26,27 +26,27 @@ namespace RabbitOM.Net.Rtp.Jpeg
             base.Dispose( disposing );
         }
 
-        protected override void OnCleared( RtpClearedEvent e )
+        protected override void OnCleared( EventArgs e )
         {
             _factory.Clear();
 
             base.OnCleared( e );
         }
 
-        protected override void OnPacketAdding( RtpPacketAddingEvent e )
+        protected override void OnPacketAdding( RtpPacketAddingValueEventArgs e )
         {
             base.OnPacketAdding( e );
 
             e.CanContinue &= e.Packet.Type == RtpPacketType.JPEG;
         }
 
-        protected override void OnSequenceCompleted( RtpSequenceEvent e )
+        protected override void OnSequenceCompleted( RtpSequenceEventArgs e )
         {
             base.OnSequenceCompleted( e );
 
             if ( _factory.TryCreateFrame( e.Packets , out var frame ) )
             {
-                OnMediaBuilded( new RtpMediaBuildedEvent( frame ) );
+                OnMediaBuilded( new RtpMediaBuildedValueEventArgs( frame ) );
             }
         }
     }

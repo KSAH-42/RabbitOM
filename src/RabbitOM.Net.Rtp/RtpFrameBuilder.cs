@@ -5,21 +5,21 @@ namespace RabbitOM.Net.Rtp
 {
     public abstract class RtpFrameBuilder : IMediaBuilder , IDisposable
     {
-        public event EventHandler<RtpPacketAddingEvent> PacketAdding;
+        public event EventHandler<RtpPacketAddingValueEventArgs> PacketAdding;
 
-        public event EventHandler<RtpPacketAddedEvent> PacketAdded;
+        public event EventHandler<RtpPacketAddedValueEventArgs> PacketAdded;
 
-        public event EventHandler<RtpPacketsLostEvent> PacketsLost;
+        public event EventHandler<RtpPacketsLostValueEventArgs> PacketsLost;
 
-        public event EventHandler<RtpSequenceEvent> SequenceSorting;
+        public event EventHandler<RtpSequenceEventArgs> SequenceSorting;
 
-        public event EventHandler<RtpSequenceEvent> SequenceSorted;
+        public event EventHandler<RtpSequenceEventArgs> SequenceSorted;
 
-        public event EventHandler<RtpSequenceEvent> SequenceCompleted;
+        public event EventHandler<RtpSequenceEventArgs> SequenceCompleted;
 
-        public event EventHandler<RtpMediaBuildedEvent> MediaBuilded;
+        public event EventHandler<RtpMediaBuildedValueEventArgs> MediaBuilded;
 
-        public event EventHandler<RtpClearedEvent> Cleared;
+        public event EventHandler Cleared;
 
 
 
@@ -48,7 +48,7 @@ namespace RabbitOM.Net.Rtp
                 throw new ArgumentNullException( nameof( packet ) );
             }
 
-            var addingPacket = new RtpPacketAddingEvent( packet );
+            var addingPacket = new RtpPacketAddingValueEventArgs( packet );
 
             try
             {
@@ -61,11 +61,11 @@ namespace RabbitOM.Net.Rtp
 
                 var lostResult = _aggregator.AddPacket( packet );
 
-                OnPacketAdded( new RtpPacketAddedEvent( packet ) );
+                OnPacketAdded( new RtpPacketAddedValueEventArgs( packet ) );
 
                 if ( lostResult > 0 )
                 {
-                    OnPacketsLost( new RtpPacketsLostEvent( lostResult ) );
+                    OnPacketsLost( new RtpPacketsLostValueEventArgs( lostResult ) );
                 }
 
                 if ( _aggregator.IsSequenceTooLong )
@@ -78,14 +78,14 @@ namespace RabbitOM.Net.Rtp
                 {
                     if ( _aggregator.HasUnOrderedSequence )
                     {
-                        OnSequenceSorting( new RtpSequenceEvent( _aggregator.GetSequence() ) );
+                        OnSequenceSorting( new RtpSequenceEventArgs( _aggregator.GetSequence() ) );
 
                         _aggregator.SortSequence();
 
-                        OnSequenceSorted( new RtpSequenceEvent( _aggregator.GetSequence() ) );
+                        OnSequenceSorted( new RtpSequenceEventArgs( _aggregator.GetSequence() ) );
                     }
 
-                    OnSequenceCompleted( new RtpSequenceEvent( _aggregator.GetSequence() ) );
+                    OnSequenceCompleted( new RtpSequenceEventArgs( _aggregator.GetSequence() ) );
 
                     _aggregator.RemovePackets();
                 }
@@ -102,7 +102,7 @@ namespace RabbitOM.Net.Rtp
         {
             _aggregator.Clear();
 
-            OnCleared( RtpClearedEvent.Default );
+            OnCleared( EventArgs.Empty );
         }
 
         public void Dispose()
@@ -119,42 +119,42 @@ namespace RabbitOM.Net.Rtp
 
 
 
-        protected virtual void OnPacketAdding( RtpPacketAddingEvent e )
+        protected virtual void OnPacketAdding( RtpPacketAddingValueEventArgs e )
         {
             PacketAdding?.TryInvoke( this , e );
         }
 
-        protected virtual void OnPacketAdded( RtpPacketAddedEvent e )
+        protected virtual void OnPacketAdded( RtpPacketAddedValueEventArgs e )
         {
             PacketAdded?.TryInvoke( this , e );
         }
 
-        protected virtual void OnPacketsLost( RtpPacketsLostEvent e )
+        protected virtual void OnPacketsLost( RtpPacketsLostValueEventArgs e )
         {
             PacketsLost?.TryInvoke( this , e );
         }
 
-        protected virtual void OnSequenceSorting( RtpSequenceEvent e )
+        protected virtual void OnSequenceSorting( RtpSequenceEventArgs e )
         {
             SequenceSorting?.TryInvoke( this , e );
         }
 
-        protected virtual void OnSequenceSorted( RtpSequenceEvent e )
+        protected virtual void OnSequenceSorted( RtpSequenceEventArgs e )
         {
             SequenceSorted?.TryInvoke( this , e );
         }
 
-        protected virtual void OnSequenceCompleted( RtpSequenceEvent e )
+        protected virtual void OnSequenceCompleted( RtpSequenceEventArgs e )
         {
             SequenceCompleted?.TryInvoke( this , e );
         }
 
-        protected virtual void OnMediaBuilded( RtpMediaBuildedEvent e )
+        protected virtual void OnMediaBuilded( RtpMediaBuildedValueEventArgs e )
         {
             MediaBuilded?.TryInvoke( this , e );
         }
 
-        protected virtual void OnCleared( RtpClearedEvent e )
+        protected virtual void OnCleared( EventArgs e )
         {
             Cleared?.TryInvoke( this , e );
         }

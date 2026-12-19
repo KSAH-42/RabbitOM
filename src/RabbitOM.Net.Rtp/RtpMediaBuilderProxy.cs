@@ -4,15 +4,15 @@ namespace RabbitOM.Net.Rtp
 {
     public sealed class RtpMediaBuilderProxy : IMediaBuilder , IDisposable
     {
-        public event EventHandler<RtpPacketAddingEvent> PacketAdding;
+        public event EventHandler<RtpPacketAddingValueEventArgs> PacketAdding;
 
-        public event EventHandler<RtpPacketAddedEvent> PacketAdded;
+        public event EventHandler<RtpPacketAddedValueEventArgs> PacketAdded;
 
-        public event EventHandler<RtpPacketsLostEvent> PacketsLost;
+        public event EventHandler<RtpPacketsLostValueEventArgs> PacketsLost;
 
-        public event EventHandler<RtpMediaBuildedEvent> MediaBuilded;
+        public event EventHandler<RtpMediaBuildedValueEventArgs> MediaBuilded;
 
-        public event EventHandler<RtpClearedEvent> Cleared;
+        public event EventHandler Cleared;
 
 
 
@@ -98,27 +98,27 @@ namespace RabbitOM.Net.Rtp
 
 
 
-        private void Builder_PacketAdding( object sender , RtpPacketAddingEvent e )
+        private void Builder_PacketAdding( object sender , RtpPacketAddingValueEventArgs e )
         {
             PacketAdding?.TryInvoke( this , e );
         }
 
-        private void Builder_PacketAdded( object sender , RtpPacketAddedEvent e )
+        private void Builder_PacketAdded( object sender , RtpPacketAddedValueEventArgs e )
         {
             PacketAdded?.TryInvoke( this , e );
         }
 
-        private void Builder_PacketsLost( object sender , RtpPacketsLostEvent e )
+        private void Builder_PacketsLost( object sender , RtpPacketsLostValueEventArgs e )
         {
             PacketsLost?.TryInvoke( this , e );
         }
 
-        private void Builder_MediaBuilded( object sender , RtpMediaBuildedEvent e )
+        private void Builder_MediaBuilded( object sender , RtpMediaBuildedValueEventArgs e )
         {
             MediaBuilded?.TryInvoke( this , e );
         }
 
-        private void Builder_Cleared( object sender , RtpClearedEvent e )
+        private void Builder_Cleared( object sender , EventArgs e )
         {
             Cleared?.TryInvoke( this , e );
         }

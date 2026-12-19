@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace RabbitOM.Net.Rtp
 {
-    public class RtpSequenceEvent : EventArgs
+    public class RtpSequenceEventArgs : EventArgs
     {
-        public RtpSequenceEvent( IReadOnlyCollection<RtpPacket> packets ) 
+        public RtpSequenceEventArgs( IReadOnlyCollection<RtpPacket> packets ) 
         {
             Packets = packets ?? throw new ArgumentNullException( nameof( packets ) );
         }
