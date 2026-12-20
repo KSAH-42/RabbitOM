@@ -7,37 +7,17 @@ namespace RabbitOM.Net.Rtp.H265
     {
         public H265MediaElement( byte[] buffer , byte[] startCodePrefix , byte[] vps , byte[] sps , byte[] pps ) : base ( buffer )
         {
-            if ( startCodePrefix == null )
-            {
-                throw new ArgumentNullException(  nameof( startCodePrefix ) );
-            }
-
-            if ( vps == null )
-            {
-                throw new ArgumentNullException(  nameof( vps ) );
-            }
-
-            if ( sps == null )
-            {
-                throw new ArgumentNullException(  nameof( sps ) );
-            }
-
-            if ( pps == null )
-            {
-                throw new ArgumentNullException(  nameof( pps ) );
-            }
+            ArgumentNullException.ThrowIfNull( buffer );
+            ArgumentNullException.ThrowIfNull( startCodePrefix );
+            ArgumentNullException.ThrowIfNull( vps );
+            ArgumentNullException.ThrowIfNull( sps );
+            ArgumentNullException.ThrowIfNull( pps );
 
             StartCodePrefix = startCodePrefix.Length > 0 ? startCodePrefix : throw new ArgumentException( nameof( startCodePrefix ) );
-
             VPS = vps.Length > 0 ? vps : throw new ArgumentException( nameof( vps ) );
-
             SPS = sps.Length > 0 ? sps : throw new ArgumentException( nameof( sps ) );
-
             PPS = pps.Length > 0 ? pps : throw new ArgumentException( nameof( pps ) );
         }
-
-
-
 
 
         public byte[] StartCodePrefix { get; }
@@ -49,59 +29,16 @@ namespace RabbitOM.Net.Rtp.H265
         public byte[] PPS { get; }
 
 
-
-
-
-        public byte[] GetExtraParameters()
+        public byte[] CreatetExtraParameters()
         {
-            return CreateExtraParameters( this );
-        }
-
-
-
-
-
-        public static byte[] CreateExtraParameters( H265MediaElement frame )
-        {
-            if ( frame == null )
-            {
-                throw new ArgumentNullException( nameof( frame ) );
-            }
-
-            return CreateExtraParameters( frame.StartCodePrefix , frame.VPS , frame.SPS , frame.PPS );
-        }
-
-        public static byte[] CreateExtraParameters( byte[] startCodePrefix , byte[] vps , byte[] sps , byte[] pps )
-        {
-            if ( startCodePrefix == null )
-            {
-                throw new ArgumentNullException( nameof( startCodePrefix ) );
-            }
-
-            if ( startCodePrefix.Length == 0 )
-            {
-                throw new ArgumentException( nameof( startCodePrefix ) );
-            }
-
             var result = new List<byte>( 50 );
 
-            if ( vps?.Length > 0 )
-            {
-                result.AddRange( startCodePrefix );
-                result.AddRange( vps );
-            }
-
-            if ( sps?.Length > 0 )
-            {
-                result.AddRange( startCodePrefix );
-                result.AddRange( sps );
-            }
-
-            if ( pps?.Length > 0 )
-            {
-                result.AddRange( startCodePrefix );
-                result.AddRange( pps );
-            }
+            result.AddRange( StartCodePrefix );
+            result.AddRange( VPS );
+            result.AddRange( StartCodePrefix );
+            result.AddRange( SPS );
+            result.AddRange( StartCodePrefix );
+            result.AddRange( PPS );
 
             return result.ToArray();
         }

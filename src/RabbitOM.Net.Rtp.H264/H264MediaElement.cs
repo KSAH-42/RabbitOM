@@ -18,10 +18,6 @@ namespace RabbitOM.Net.Rtp.H264
         }
 
 
-
-
-
-
         public byte[] StartCodePrefix { get; }
 
         public byte[] SPS { get; }
@@ -29,11 +25,7 @@ namespace RabbitOM.Net.Rtp.H264
         public byte[] PPS { get; }
 
 
-
-
-
-
-        public byte[] GetExtraParameters()
+        public byte[] CreatetExtraParameters()
         {
             var result = new List<byte>( 50 );
 

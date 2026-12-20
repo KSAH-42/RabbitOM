@@ -4,6 +4,6 @@ namespace RabbitOM.Net.Rtp
 {
     public interface IExtraParameters
     {
-        byte[] GetExtraParameters();
+        byte[] CreatetExtraParameters();
     }
 }

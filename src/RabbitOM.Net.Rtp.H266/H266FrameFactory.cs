@@ -93,9 +93,9 @@ namespace RabbitOM.Net.Rtp.H266
             {
                 result = new H266MediaElement( _writer.ToArray()
                     , RtpStartCodePrefix.FourBytes.Value
+                    , _writer.Settings.VPS
                     , _writer.Settings.PPS
-                    , _writer.Settings.SPS
-                    , _writer.Settings.VPS );
+                    , _writer.Settings.SPS );
             }
 
             return result != null;

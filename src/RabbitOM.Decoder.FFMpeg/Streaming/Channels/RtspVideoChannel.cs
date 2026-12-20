@@ -177,7 +177,7 @@ namespace RabbitOM.Decoder.FFMpeg.Streaming.Channels
                 return;
             }
 
-            byte[]? extraParameters = e.MediaElement is IExtraParameters parameters ? parameters.GetExtraParameters()  : null;
+            byte[]? extraParameters = e.MediaElement is IExtraParameters parameters ? parameters.CreatetExtraParameters()  : null;
 
             if ( ! _decoder.CanConfigure( extraParameters! ) || _decoder.Configure( extraParameters! ) )
             {

@@ -391,7 +391,7 @@ namespace RabbitOM.Net.Rtsp.Clients
 
             bool succeed = false;
 
-            if ( response.TryValidate() )
+            if ( response != null && response.TryValidate() )
             {
                 succeed = response.Status.Code == RtspStatusCode.OK
                        || response.Status.Code == RtspStatusCode.Continue
