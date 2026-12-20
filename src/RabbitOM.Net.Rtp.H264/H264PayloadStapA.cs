@@ -12,7 +12,7 @@ namespace RabbitOM.Net.Rtp.H264
             var units = new List<ArraySegment<byte>>();
 
             var index = buffer.Offset + 1;
-            
+
             while ( index < buffer.Array.Length - 2 )
             {
                 var size = buffer.Array[ index ++ ] * 0x100 | buffer.Array[ index ++ ];
