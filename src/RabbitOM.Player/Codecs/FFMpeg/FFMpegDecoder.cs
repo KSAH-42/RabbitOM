@@ -19,7 +19,6 @@ namespace RabbitOM.Player.Codecs.FFMpeg
         static FFMpegDecoder()
         {
             ffmpeg.RootPath = AppDomain.CurrentDomain.BaseDirectory;
-            ffmpeg.avcodec_configuration(); // force to load libs at startup
         }
 
         public override bool IsOpened

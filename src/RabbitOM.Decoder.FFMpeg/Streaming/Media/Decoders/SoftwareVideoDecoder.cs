@@ -23,7 +23,7 @@ namespace RabbitOM.Decoder.FFMpeg.Streaming.Media.Decoders
         static SoftwareVideoDecoder()
         {
             ffmpeg.RootPath = AppDomain.CurrentDomain.BaseDirectory;
-            ffmpeg.avcodec_configuration(); // force to load libs at startup
+            ffmpeg.avcodec_configuration();
         }
 
 
