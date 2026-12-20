@@ -391,15 +391,11 @@ namespace RabbitOM.Net.Rtsp.Clients
 
             bool succeed = false;
 
-            if ( request != null && request.TryValidate() && response != null && response.TryValidate() )
+            if ( response.TryValidate() )
             {
-                if ( response.Status.Code == RtspStatusCode.OK
-                  || response.Status.Code == RtspStatusCode.Continue
-                  || response.Status.Code == RtspStatusCode.Created
-                   )
-                {
-                    succeed = true;
-                }
+                succeed = response.Status.Code == RtspStatusCode.OK
+                       || response.Status.Code == RtspStatusCode.Continue
+                       || response.Status.Code == RtspStatusCode.Created;
 
                 if ( response.Status.Code == RtspStatusCode.UnAuthorized )
                 {

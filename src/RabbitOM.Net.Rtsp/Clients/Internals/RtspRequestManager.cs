@@ -111,7 +111,7 @@ namespace RabbitOM.Net.Rtsp.Clients
                     }
 
                     OnMessageSended( request );
-                    
+
                     if ( ! handler.WaitCompletion( _proxy.ReceiveTimeout ) || ! handler.Succeed )
                     {
                         return false;

@@ -126,14 +126,14 @@ namespace RabbitOM.Net.Rtsp.Clients
                     throw new RtspClientException( RtspClientErrorCode.ConnectionFailed , "Failed to configure the timeout" );
                 }
 
-                RtspInvokerResult optionsResult = _connection.Options().Invoke();
+                var optionsResult = _connection.Options().Invoke();
 
                 if ( optionsResult == null || ! optionsResult.Succeed )
                 {
                     throw new RtspClientException( RtspClientErrorCode.GetOptionsFailed , "Failed to invoke the options method" );
                 }
 
-                RtspInvokerResult describeResult = _connection.Describe().Invoke();       
+                var describeResult = _connection.Describe().Invoke(); 
 
                 if ( describeResult == null || ! describeResult.Succeed )
                 {
@@ -211,7 +211,7 @@ namespace RabbitOM.Net.Rtsp.Clients
                     _dataReceiver.Start();
                 }
 
-                RtspInvokerResult playResult = _connection.Play().As<PlayRtspInvoker>().SetSessionId( _informations.SessionId ).Invoke();
+                var playResult = _connection.Play().As<PlayRtspInvoker>().SetSessionId( _informations.SessionId ).Invoke();
 
                 if ( playResult == null || ! playResult.Succeed )
                 {
