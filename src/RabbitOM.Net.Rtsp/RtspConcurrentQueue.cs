@@ -8,10 +8,6 @@ namespace RabbitOM.Net.Rtsp
 {
     using RabbitOM.Threading;
 
-    /// <summary>
-    /// Represent the base generic queue
-    /// </summary>
-    /// <typeparam name="TElement">the element type</typeparam>
     public partial class RtspConcurrentQueue<TElement> : IEnumerable , IEnumerable<TElement> , ICollection, IReadOnlyCollection<TElement>
     {
         private readonly object _lock;
@@ -28,24 +24,14 @@ namespace RabbitOM.Net.Rtsp
 
 
 
-        /// <summary>
-        /// Initialize a new instance of queue
-        /// </summary>
         public RtspConcurrentQueue() : this( 25000 )
         {
         }
 
 
-        /// <summary>
-        /// Initialize a new instance of queue
-        /// </summary>
-        /// <param name="maximum">the _maximum</param>
         public RtspConcurrentQueue( int maximum )
         {
-            if ( maximum <= 0 )
-            {
-                throw new ArgumentOutOfRangeException( nameof( maximum ) );
-            }
+            ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( maximum , 0 );
 
             _maximum    = maximum;
             _lock       = new object();
@@ -59,9 +45,6 @@ namespace RabbitOM.Net.Rtsp
 
 
 
-        /// <summary>
-        /// Gets the sync root
-        /// </summary>
         public object SyncRoot
         {
             get
@@ -70,9 +53,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Returns true
-        /// </summary>
         public bool IsSynchronized
         {
             get
@@ -81,9 +61,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Gets the number of elements
-        /// </summary>
         public int Count
         {
             get
@@ -95,9 +72,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Check if the queue is empty
-        /// </summary>
         public bool IsEmpty
         {
             get
@@ -109,9 +83,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Gets the inner collection
-        /// </summary>
         protected Queue<TElement> Items
         {
             get
@@ -120,9 +91,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Gets the event handle
-        /// </summary>
         private ManualResetEventSlim EventHandle
         {
             get
@@ -136,75 +104,32 @@ namespace RabbitOM.Net.Rtsp
 
 
 
-        /// <summary>
-        /// Wait until an element has been push to the queue
-        /// </summary>
-        /// <param name="queue">the queue</param>
-        /// <returns>returns true for a success, otherwise false.</returns>
-        /// <exception cref="ArgumentNullException"/>
         public static bool Wait( RtspConcurrentQueue<TElement> queue )
         {
-            if ( queue == null )
-            {
-                throw new ArgumentNullException( nameof( queue ) );
-            }
+            ArgumentNullException.ThrowIfNull( queue );
 
             return queue.EventHandle.TryWait();
         }
 
-        /// <summary>
-        /// Wait until an element has been push to the queue
-        /// </summary>
-        /// <param name="queue">the queue</param>
-        /// <param name="cancellationHandle">the cancellation handle</param>
-        /// <returns>returns true for a success, otherwise false.</returns>
-        /// <exception cref="ArgumentNullException"/>
         public static bool Wait( RtspConcurrentQueue<TElement> queue , WaitHandle cancellationHandle )
         {
-            if ( queue == null )
-            {
-                throw new ArgumentNullException( nameof( queue ) );
-            }
+            ArgumentNullException.ThrowIfNull( queue );
+            ArgumentNullException.ThrowIfNull( cancellationHandle );
 
             return queue.EventHandle.TryWait( cancellationHandle );
         }
 
-        /// <summary>
-        /// Wait until an element has been push to the queue
-        /// </summary>
-        /// <param name="queue">the queue</param>
-        /// <param name="timeout">the timeout</param>
-        /// <returns>returns true for a success, otherwise false.</returns>
-        /// <exception cref="ArgumentNullException"/>
         public static bool Wait( RtspConcurrentQueue<TElement> queue , TimeSpan timeout )
         {
-            if ( queue == null )
-            {
-                throw new ArgumentNullException( nameof( queue ) );
-            }
+            ArgumentNullException.ThrowIfNull( queue );
 
             return queue.EventHandle.TryWait( timeout );
         }
 
-        /// <summary>
-        /// Wait until an element has been push to the queue
-        /// </summary>
-        /// <param name="queue">the queue</param>
-        /// <param name="timeout">the timeout</param>
-        /// <param name="cancellationHandle">the cancellation handle</param>
-        /// <returns>returns true for a success, otherwise false.</returns>
-        /// <exception cref="ArgumentNullException"/>
         public static bool Wait(RtspConcurrentQueue<TElement> queue, TimeSpan timeout, WaitHandle cancellationHandle )
         {
-            if (queue == null)
-            {
-                throw new ArgumentNullException(nameof(queue));
-            }
-
-            if (cancellationHandle == null)
-            {
-                throw new ArgumentNullException(nameof(cancellationHandle));
-            }
+            ArgumentNullException.ThrowIfNull( queue );
+            ArgumentNullException.ThrowIfNull( cancellationHandle );
 
             return queue.EventHandle.TryWait( timeout, cancellationHandle);
         }
@@ -214,10 +139,6 @@ namespace RabbitOM.Net.Rtsp
 
 
 
-        /// <summary>
-        /// Gets the enumerator
-        /// </summary>
-        /// <returns>returns an enumerator</returns>
         IEnumerator IEnumerable.GetEnumerator()
         {
             lock ( _lock )
@@ -226,10 +147,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Gets the enumerator
-        /// </summary>
-        /// <returns>returns an enumerator</returns>
         public IEnumerator<TElement> GetEnumerator()
         {
             lock ( _lock )
@@ -238,10 +155,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Check if the queue contains some elements
-        /// </summary>
-        /// <returns>returns true for a success, otherwise false.</returns>
         public bool Any()
         {
             lock ( _lock )
@@ -250,11 +163,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Copy the element to the targe array
-        /// </summary>
-        /// <param name="array">the target array</param>
-        /// <param name="index">the index</param>
         public void CopyTo(Array array, int index)
         {
             lock ( _lock )
@@ -263,27 +171,19 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Enqueue an element
-        /// </summary>
-        /// <param name="element">the element</param>
-        /// <exception cref="ArgumentNullException"/>
         public void Enqueue( TElement element )
         {
-            if ( element is null )
+            ArgumentNullException.ThrowIfNull( element );
+
+            if ( ! OnValidate( element ) )
             {
-                throw new ArgumentNullException( nameof( element ) );
+                throw new ArgumentException( nameof( element ) );
             }
 
             lock ( _lock )
             {
                 using ( _scope )
                 {
-                    if ( ! OnValidate( element ) )
-                    {
-                        throw new ArgumentException( nameof( element ) );
-                    }
-
                     if ( _collection.Count >= _maximum )
                     {
                         _collection.Dequeue();
@@ -294,10 +194,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Dequeue an element
-        /// </summary>
-        /// <returns>must returns an instance</returns>
         public TElement Dequeue()
         {
             lock ( _lock )
@@ -309,14 +205,11 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Enqueue an element
-        /// </summary>
-        /// <param name="element">the element</param>
-        /// <returns>returns true for a success, otherwise false</returns>
         public bool TryEnqueue( TElement element )
         {
-            if ( element is null )
+            ArgumentNullException.ThrowIfNull( element );
+
+            if ( ! OnValidate( element ) )
             {
                 return false;
             }
@@ -325,11 +218,6 @@ namespace RabbitOM.Net.Rtsp
             {
                 using ( _scope )
                 {
-                    if ( ! OnValidate( element ) )
-                    {
-                        return false;
-                    }
-
                     if ( _collection.Count >= _maximum )
                     {
                         _collection.Dequeue();
@@ -337,16 +225,11 @@ namespace RabbitOM.Net.Rtsp
 
                     _collection.Enqueue( element );
 
-                    return  true;
+                    return true;
                 }
             }
         }
 
-        /// <summary>
-        /// Dequeue an action
-        /// </summary>
-        /// <param name="result">the result</param>
-        /// <returns>returns true for a success, otherwise false.</returns>
         public bool TryDequeue( out TElement result )
         {
             result = default;
@@ -367,9 +250,6 @@ namespace RabbitOM.Net.Rtsp
             }
         }
 
-        /// <summary>
-        /// Clear the queue
-        /// </summary>
         public void Clear()
         {
             lock ( _lock )
@@ -386,11 +266,6 @@ namespace RabbitOM.Net.Rtsp
 
 
 
-        /// <summary>
-        /// Occurs during a custom validaton
-        /// </summary>
-        /// <param name="element">the element</param>
-        /// <returns>returns true for a success, otherwise false</returns>
         protected virtual bool OnValidate( TElement element )
         {
             return true;
