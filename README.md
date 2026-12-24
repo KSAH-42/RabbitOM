@@ -181,12 +181,17 @@ The following example show how to start stop streaming using ASP.NET KESTREL in 
 </script>
 ~~~~
 
-Starting the streaming:
+Starting streaming by selecting the current selected stream:
 ~~~~
 curl.exe -X POST https://127.0.0.1:5000/start
 ~~~~
 
-Stopping the streaming:
+Starting streaming by selecting the stream 0:
+~~~~
+curl.exe -X POST https://127.0.0.1:5000/start/0
+~~~~
+
+Stopping streaming by selecting the current stream:
 ~~~~
 curl.exe -X POST https://127.0.0.1:5000/stop
 ~~~~
