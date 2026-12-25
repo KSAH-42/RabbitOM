@@ -6,7 +6,6 @@ using System.Text;
 namespace RabbitOM.Net.RtspV2.Headers
 {
     using RabbitOM.Net.RtspV2.Headers.DataTypes;
-	using System.Net.Http.Headers;
 
     public sealed class WWWAuthenticateRtspHeaderValue
     {
