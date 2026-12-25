@@ -46,6 +46,7 @@
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 	<ItemGroup>
+	  <ProjectReference Include="..\RabbitOM.Cli\RabbitOM.Cli.csproj" />
 	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H264\RabbitOM.Net.Rtp.H264.csproj" />
 	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H265\RabbitOM.Net.Rtp.H265.csproj" />
 	  <ProjectReference Include="..\RabbitOM.Net.Rtp.H266\RabbitOM.Net.Rtp.H266.csproj" />
