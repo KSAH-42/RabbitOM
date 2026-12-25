@@ -1,82 +1,103 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
     public sealed class RtspStateMachine : IDisposable
     {
         public TimeSpan IdleTime { get; private set; }
-        public required TimeSpan RetriesInterval { get; init; }
-        public required TimeSpan KeepAliveInterval { get; init; }
-        public required RtspStateMethod<bool> IsCommunicationOpenedMethod { get; init; }
-        public required RtspStateMethod<bool> OpenCommunicationMethod { get; init; }
-        public required RtspStateMethod<bool> OptionsMethod { get; init; }
-        public required RtspStateMethod<bool> DescribeMethod { get; init; }
-        public required RtspStateMethod<bool> SetupMethod { get; init; }
-        public required RtspStateMethod<bool> PlayMethod { get; init; }
-        public required RtspStateMethod<bool> HeartBeatMethod { get; init; }
-        public required RtspStateMethod<bool> TearMethod { get; init; }
-        public required RtspStateMethod CloseCommunicationMethod { get; init; }
 
-        public void Run()
+        public required TimeSpan RetriesInterval { get; init; }
+
+        public required TimeSpan KeepAliveInterval { get; init; }
+
+        public required Func<bool> IsCommunicationOpenedMethod { get; init; }
+
+        public required Func<bool> OpenCommunicationMethod { get; init; }
+
+        public required Func<bool> OptionsMethod { get; init; }
+
+        public required Func<bool> DescribeMethod { get; init; }
+
+        public required Func<bool> SetupMethod { get; init; }
+
+        public required Func<bool> PlayMethod { get; init; }
+
+        public required Func<bool> KeepAliveMethod { get; init; }
+
+        public required Func<bool> TearDownMethod { get; init; }
+
+        public required Action CloseCommunicationMethod { get; init; }
+
+
+
+
+
+        public static void Run( RtspStateMachine stateMachine )
         {
-            if ( IsCommunicationOpenedMethod.Invoke() )
+            ArgumentNullException.ThrowIfNull( stateMachine );
+
+            if ( stateMachine.IsCommunicationOpenedMethod() )
             {
-                if ( HeartBeatMethod.Invoke() )
+                if ( stateMachine.KeepAliveMethod() )
                 {
                     return;
                 }
 
-                IdleTime = RetriesInterval;
+                stateMachine.IdleTime = stateMachine.RetriesInterval;
 
-                CloseCommunicationMethod.Invoke();
+                stateMachine.CloseCommunicationMethod();
             }
             else
             {
-                IdleTime = RetriesInterval;
+                stateMachine.IdleTime = stateMachine.RetriesInterval;
 
                 using var rollbacker = new ActionRollbacker();
 
-                rollbacker.AddAction( () => CloseCommunicationMethod.Invoke() );
+                rollbacker.AddAction( stateMachine.CloseCommunicationMethod );
 
-                if ( ! OpenCommunicationMethod.Invoke() )
+                if ( ! stateMachine.OpenCommunicationMethod() )
                 {
                     return;
                 }
 
-                if ( ! OptionsMethod.Invoke() )
+                if ( ! stateMachine.OptionsMethod() )
                 {
                     return;
                 }
 
-                if ( ! DescribeMethod.Invoke() )
+                if ( ! stateMachine.DescribeMethod() )
                 {
                     return;
                 }
 
-                if ( ! SetupMethod.Invoke() )
+                if ( ! stateMachine.SetupMethod() )
                 {
                     return;
                 }
 
-                rollbacker.AddAction( () => TearMethod.Invoke() );
+                rollbacker.AddAction( () => stateMachine.TearDownMethod() );
 
-                if ( ! PlayMethod.Invoke() )
+                if ( ! stateMachine.PlayMethod() )
                 {
                     return;
                 }
 
                 rollbacker.RemoveActions();
 
-                IdleTime = KeepAliveInterval;
+                stateMachine.IdleTime = stateMachine.KeepAliveInterval;
             }
         }
 
+
+
+
+        
+
         public void Dispose()
         {
-            if ( IsCommunicationOpenedMethod.Invoke() )
+            if ( IsCommunicationOpenedMethod() )
             {
-                CloseCommunicationMethod.Invoke();
+                CloseCommunicationMethod();
             }
         }
     }

@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    public abstract class AbstractRtspClient : IRtspClient
+    public abstract class RtspClientBase : IRtspClient
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
         public event EventHandler<RtspClientCommunicationStoppedEventArgs> CommunicationStopped;
@@ -44,10 +44,6 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         protected virtual void Dispose( bool disposing )
         {
         }
-
-
-
-
 
 
 
