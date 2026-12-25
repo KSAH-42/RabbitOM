@@ -313,7 +313,7 @@ and run by executing the following command (take care regarding the path it may 
 RabbitOM.Node.exe rtsp://admin:camera123@127.0.0.1/toy.mp4 -s my-node-script.xml
 ~~~~
 
-# About the next rtsp client (experimental)
+# About the next rtsp client
 
 The actual rtsp client will be replace by receivers class, and the new rtsp client will be also the replacement of the actual RtspConnection class with new features.
 
