@@ -48,45 +48,6 @@ namespace RabbitOM.Net.Rtsp.Clients
             get => _dispatcher;
         }
 
-        public RtspMethodReadonlyList SupportedMethods
-        {
-            get => _informations.SupportedMethods;
-        }
-
-        public string SessionId
-        {
-            get => _informations.SessionId;
-        }
-
-        public bool IsReady
-        {
-            get => _informations.IsReady;
-        }
-
-        public bool IsPlaying
-        {
-            get => _informations.IsPlaying;
-        }
-
-        public bool CanPrepare
-        {
-            get => _informations.CanPrepare();
-        }
-
-        public bool CanSetup
-        {
-            get => _informations.CanSetup();
-        }
-
-        public bool CanPlay
-        {
-            get => _informations.CanPlay();
-        }
-
-        public bool CanTearDown
-        {
-            get => _informations.CanTearDown();
-        }
 
         public bool IsOpened
         {
@@ -192,7 +153,7 @@ namespace RabbitOM.Net.Rtsp.Clients
                     default:
                         throw new RtspClientException( RtspClientErrorCode.SetupFailed , "the delivery mode is not supported" );
                 }
-            
+
                 if ( setupResult == null || ! setupResult.Succeed )
                 {
                    throw new RtspClientException( RtspClientErrorCode.SetupFailed , "Failed to setup the transport" );
