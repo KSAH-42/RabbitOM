@@ -36,16 +36,14 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         {
             ArgumentNullException.ThrowIfNull( stateMachine );
 
-            if ( stateMachine.IsCommunicationOpenedMethod() )
+            if ( stateMachine.IsCommunicationOpenedMethod.Invoke() )
             {
-                if ( stateMachine.KeepAliveMethod() )
+                if ( ! stateMachine.KeepAliveMethod.Invoke() )
                 {
-                    return;
+                    stateMachine.IdleTime = stateMachine.RetriesInterval;
+
+                    stateMachine.CloseCommunicationMethod.Invoke();
                 }
-
-                stateMachine.IdleTime = stateMachine.RetriesInterval;
-
-                stateMachine.CloseCommunicationMethod();
             }
             else
             {
@@ -53,31 +51,31 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
                 using var rollbacker = new ActionRollbacker();
 
-                rollbacker.AddAction( stateMachine.CloseCommunicationMethod );
+                rollbacker.AddAction( stateMachine.CloseCommunicationMethod.Invoke );
 
-                if ( ! stateMachine.OpenCommunicationMethod() )
+                if ( ! stateMachine.OpenCommunicationMethod.Invoke() )
                 {
                     return;
                 }
 
-                if ( ! stateMachine.OptionsMethod() )
+                if ( ! stateMachine.OptionsMethod.Invoke() )
                 {
                     return;
                 }
 
-                if ( ! stateMachine.DescribeMethod() )
+                if ( ! stateMachine.DescribeMethod.Invoke() )
                 {
                     return;
                 }
 
-                if ( ! stateMachine.SetupMethod() )
+                if ( ! stateMachine.SetupMethod.Invoke() )
                 {
                     return;
                 }
 
-                rollbacker.AddAction( () => stateMachine.TearDownMethod() );
+                rollbacker.AddAction( () => stateMachine.TearDownMethod.Invoke() );
 
-                if ( ! stateMachine.PlayMethod() )
+                if ( ! stateMachine.PlayMethod.Invoke() )
                 {
                     return;
                 }
@@ -91,13 +89,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-        
 
         public void Dispose()
         {
-            if ( IsCommunicationOpenedMethod() )
+            if ( IsCommunicationOpenedMethod.Invoke() )
             {
-                CloseCommunicationMethod();
+                CloseCommunicationMethod.Invoke();
             }
         }
     }
