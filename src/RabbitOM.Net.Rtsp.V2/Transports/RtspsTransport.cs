@@ -2,6 +2,8 @@
 using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace RabbitOM.Net.RtspV2.Transports
 {
@@ -26,9 +28,20 @@ namespace RabbitOM.Net.RtspV2.Transports
             _stream.Flush();
         }
 
+        public async Task SendAsync( byte[] buffer , int offset , int count , CancellationToken cancellationToken )
+        {
+            await _stream.WriteAsync( buffer , offset , count , cancellationToken );
+            await _stream.FlushAsync( cancellationToken );
+        }
+
         public int Receive( byte[] buffer , int offset , int count )
         {
             return _stream.Read( buffer , offset , count );
+        }
+
+        public async Task<int> ReceiveAsync( byte[] buffer , int offset , int count , CancellationToken cancellationToken )
+        {
+            return await _stream.ReadAsync( buffer , offset , count , cancellationToken );
         }
 
         public void Close()

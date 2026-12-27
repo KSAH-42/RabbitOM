@@ -2,9 +2,14 @@
 // let's it hidding errors during a period, and increase the error count and change and activate a state throw exceptions at all times
 // it will force the higher level implementation to close the channel and to reopen a new one and stop to continue to used a bad readers or making an unnecessary network operations
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace RabbitOM.Net.RtspV2.Transports
 {
+
+    // TODO: replace by the RetryWithBreakerInvoker class ?
+
     public sealed class RtspTransportWithCircuitBreaker : ITransport
     {
         private readonly ITransport _transport;
@@ -12,6 +17,10 @@ namespace RabbitOM.Net.RtspV2.Transports
         private readonly int _maximumOfRetriesBeforeFailure;
         private int _failureCount;
         private bool _switchState;
+
+
+
+
 
         public RtspTransportWithCircuitBreaker( ITransport transport )
             : this ( transport , 3 , 3 )
@@ -25,6 +34,14 @@ namespace RabbitOM.Net.RtspV2.Transports
             _maximumOfRetriesBeforeFailure = maximumOfRetriesBeforeFailure > 0 ? maximumOfRetriesBeforeFailure : throw new ArgumentException( nameof( maximumOfRetriesBeforeFailure ) );
         }
 
+
+
+
+
+
+
+
+
         public int Receive( byte[] buffer , int offset , int count )
         {
             if ( _switchState )
@@ -37,6 +54,34 @@ namespace RabbitOM.Net.RtspV2.Transports
                 try
                 {
                     var result = _transport.Receive( buffer , offset , count );
+
+                    _failureCount = result < 0 ? ++ _failureCount : 0;
+
+                    return result;
+                }
+                catch ( Exception exception )
+                {
+                    OnException( exception );
+                }
+            }
+
+            _failureCount ++;
+
+            return -1;
+        }
+
+        public async Task<int> ReceiveAsync( byte[] buffer , int offset , int count , CancellationToken cancellationToken )
+        {
+            if ( _switchState )
+            {
+                throw new InvalidOperationException( "the transport layer is in invalid state" );
+            }
+
+            for ( var i = 0 ; i < _maximumOfRetriesBeforeFailure ; ++ i )
+            {
+                try
+                {
+                    var result = await _transport.ReceiveAsync( buffer , offset , count , cancellationToken );
 
                     _failureCount = result < 0 ? ++ _failureCount : 0;
 
@@ -67,6 +112,26 @@ namespace RabbitOM.Net.RtspV2.Transports
             }
             catch ( Exception exception )
             {
+                _failureCount++;
+
+                OnException( exception );
+            }
+        }
+
+        public async Task SendAsync( byte[] buffer , int offset , int count , CancellationToken cancellationToken )
+        {
+            if ( _switchState )
+            {
+                throw new InvalidOperationException( "the transport layer is in invalid state" );
+            }
+
+            try
+            {
+                // don't reset failure counter here
+                await _transport.SendAsync( buffer , offset , count , cancellationToken );
+            }
+            catch ( Exception exception )
+            {
                 _failureCount ++;
 
                 OnException( exception );
@@ -82,6 +147,14 @@ namespace RabbitOM.Net.RtspV2.Transports
         {
             _transport.Dispose();
         }
+
+
+
+
+
+
+
+
 
         private void OnException( Exception exception )
         {

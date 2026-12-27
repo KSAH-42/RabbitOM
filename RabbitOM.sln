@@ -85,8 +85,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Directory.Build", "Director
 		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RabbitOM.Net.Rtsp.V1", "src\RabbitOM.Net.Rtsp.V1\RabbitOM.Net.Rtsp.V1.csproj", "{9DAD2F2D-3FFB-4A43-8ECB-0130008E4E0B}"
 EndProject
 Global

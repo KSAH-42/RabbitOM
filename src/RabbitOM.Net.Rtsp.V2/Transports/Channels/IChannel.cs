@@ -32,6 +32,12 @@ namespace RabbitOM.Net.RtspV2.Transports
 
         void Abort();
 
+        void SendMessage( RtspInterleavedMessage interleavedData );
+
+        RtspResponseMessage SendMessage( RtspRequestMessage request );
+
+
+
         Task OpenAsync();
 
         Task CloseAsync();

@@ -50,6 +50,21 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+        public RtspResponse Options()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Options( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
 
 
         public async Task<RtspResponse> OptionsAsync()
@@ -71,6 +86,27 @@ namespace RabbitOM.Net.RtspV2
         {
             throw new NotImplementedException( "To be implemented" );
         }
+
+
+
+
+
+
+
+
+        public RtspResponse Describe()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Describe( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
 
 
 
@@ -100,6 +136,24 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+
+        public RtspResponse Setup()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Setup( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
+
+
         public async Task<RtspResponse> SetupAsync()
         {
             throw new NotImplementedException( "To be implemented" );
@@ -116,6 +170,20 @@ namespace RabbitOM.Net.RtspV2
         }
 
         public async Task<RtspResponse> SetupAsync( RtspClientRequestInfo requestInfo , CancellationToken cancellationToken )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+        public RtspResponse Play()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Play( RtspClientRequestInfo requestInfo )
         {
             throw new NotImplementedException( "To be implemented" );
         }
@@ -149,6 +217,23 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+
+
+        public RtspResponse Pause()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Pause( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
         public async Task<RtspResponse> PauseAsync()
         {
             throw new NotImplementedException( "To be implemented" );
@@ -168,6 +253,22 @@ namespace RabbitOM.Net.RtspV2
         {
             throw new NotImplementedException( "To be implemented" );
         }
+
+
+
+
+
+
+        public RtspResponse TearDown()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse TearDown( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
 
 
 
@@ -200,6 +301,22 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+
+        public RtspResponse GetParameter()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse GetParameter( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
         public async Task<RtspResponse> GetParameterAsync()
         {
             throw new NotImplementedException( "To be implemented" );
@@ -226,6 +343,21 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+        public RtspResponse SetParameter()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse SetParameter( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
         public async Task<RtspResponse> SetParameterAsync()
         {
             throw new NotImplementedException( "To be implemented" );
@@ -245,6 +377,22 @@ namespace RabbitOM.Net.RtspV2
         {
             throw new NotImplementedException( "To be implemented" );
         }
+
+
+
+
+
+
+        public RtspResponse Announce()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Announce( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
 
 
 
@@ -277,6 +425,20 @@ namespace RabbitOM.Net.RtspV2
 
 
 
+        public RtspResponse Redirect()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Redirect( RtspClientRequestInfo requestInfo )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
 
         public async Task<RtspResponse> RedirectAsync()
         {
@@ -294,6 +456,21 @@ namespace RabbitOM.Net.RtspV2
         }
 
         public async Task<RtspResponse> RedirectAsync( RtspClientRequestInfo requestInfo , CancellationToken cancellationToken )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+
+
+
+
+
+        public RtspResponse Record()
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Record( RtspClientRequestInfo requestInfo )
         {
             throw new NotImplementedException( "To be implemented" );
         }
@@ -324,6 +501,20 @@ namespace RabbitOM.Net.RtspV2
             throw new NotImplementedException( "To be implemented" );
         }
 
+
+
+
+
+
+        public RtspResponse Send( RtspRequest request )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
+
+        public RtspResponse Send( RtspPacket packet )
+        {
+            throw new NotImplementedException( "To be implemented" );
+        }
 
 
 

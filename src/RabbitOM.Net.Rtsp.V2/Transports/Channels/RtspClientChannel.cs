@@ -38,15 +38,19 @@ namespace RabbitOM.Net.RtspV2.Transports
 
         public abstract void Abort();
 
+        public abstract void SendMessage( RtspInterleavedMessage interleavedData );
+
+        public abstract RtspResponseMessage SendMessage( RtspRequestMessage request );
+
+
+
+
+
         public abstract Task OpenAsync();
 
         public abstract Task CloseAsync();
 
         public abstract Task AbortAsync();
-
-        public abstract Task SendMessage( RtspInterleavedMessage interleavedData );
-
-        public abstract RtspResponseMessage SendMessage( RtspRequestMessage request );
 
         public abstract Task SendMessageAsync( RtspInterleavedMessage interleavedData , CancellationToken cancellationToken );
 
@@ -100,5 +104,5 @@ namespace RabbitOM.Net.RtspV2.Transports
         {
             MessageReceived?.TryInvoke( this , e );
         }
-    }
+	}
 }
