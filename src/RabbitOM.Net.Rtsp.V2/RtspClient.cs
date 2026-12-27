@@ -19,13 +19,13 @@ namespace RabbitOM.Net.RtspV2
 
 
 
-        public RtspClient() : this ( new RtspClientEnvironment() )
+        public RtspClient()
+            : this ( new RtspClientEnvironment() )
         {
         }
 
         public RtspClient( RtspClientEnvironment environment )
         {
-            // throwing exceptions are the best friend against hacking something, it just break the path of someone who are trying to digging or access to something
             _environment = environment ?? throw new ArgumentNullException( nameof( environment ) );
         }
 

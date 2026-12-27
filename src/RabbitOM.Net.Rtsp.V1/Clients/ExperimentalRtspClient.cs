@@ -1,6 +1,4 @@
-﻿// RabbitOM.Net.Rtsp.V1
-// RabbitOM.Net.Rtsp.V2
-using System;
+﻿using System;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
