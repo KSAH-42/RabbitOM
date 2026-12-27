@@ -2,7 +2,7 @@
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    public sealed class RtspStateMachine : IDisposable
+    public sealed class ExperimentalRtspStateMachine : IDisposable
     {
         public TimeSpan IdleTime { get; private set; }
 
@@ -32,7 +32,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-        public static void Run( RtspStateMachine stateMachine )
+        public static void Run( ExperimentalRtspStateMachine stateMachine )
         {
             ArgumentNullException.ThrowIfNull( stateMachine );
 

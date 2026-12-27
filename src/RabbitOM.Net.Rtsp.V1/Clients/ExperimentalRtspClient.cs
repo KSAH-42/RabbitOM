@@ -1,8 +1,10 @@
-﻿using System;
+﻿// RabbitOM.Net.Rtsp.V1
+// RabbitOM.Net.Rtsp.V2
+using System;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    public abstract class RtspClientBase : IRtspClient
+    public abstract class ExperimentalRtspClient : IRtspClient
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
         public event EventHandler<RtspClientCommunicationStoppedEventArgs> CommunicationStopped;
