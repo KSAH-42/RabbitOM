@@ -145,6 +145,18 @@ namespace RabbitOM.Threading
             return false;
         }
 
+        public void Shutdown()
+        {
+            try
+            {
+                _stopHandle.Set();
+            }
+            catch( Exception ex )
+            {
+                OnError( ex );
+            }
+        }
+
         public bool CanContinue()
         {
             return CanContinue( TimeSpan.Zero );
@@ -159,10 +171,10 @@ namespace RabbitOM.Threading
         {
             Action routine = parameter as Action;
 
-            _startHandle.TrySet();
-
             try
             {
+                _startHandle.Set();
+
                 routine?.Invoke();
             }
             catch ( Exception ex )
@@ -175,7 +187,7 @@ namespace RabbitOM.Threading
 
 
 
-        private void OnError( Exception ex )
+        private static void OnError( Exception ex )
         {
             System.Diagnostics.Debug.WriteLine( ex );
         }
