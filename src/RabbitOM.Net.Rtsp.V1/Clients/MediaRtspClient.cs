@@ -3,7 +3,7 @@
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
     using RabbitOM.Threading;
-	
+
     public class MediaRtspClient : IDisposable
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
@@ -25,7 +25,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         private readonly RtspConnection _connection;
 
-        private readonly BackgroundWorker _worker;
+        private readonly BackgroundWorker _thread;
 
         private MediaRtspClientConfiguration _configuration;
 
@@ -38,7 +38,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         public MediaRtspClient()
         {
             _connection = new RtspConnection();
-            _worker = new BackgroundWorker("Rtsp - client thread");
+            _thread = new BackgroundWorker("Rtsp - client thread");
         }
 
 
@@ -58,12 +58,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public bool IsCommunicationStarted
         {
-            get => _worker.IsStarted;
+            get => _thread.IsStarted;
         }
 
         public bool IsCommunicationStopping
         {
-            get => _worker.IsStopping;
+            get => _thread.IsStopping;
         }
 
 
@@ -76,7 +76,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         {
             ArgumentNullException.ThrowIfNull( configuration );
 
-            if ( _worker.IsStarted )
+            if ( _thread.IsStarted )
             {
                 return false;
             }
@@ -88,11 +88,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public bool StartCommunication()
         {
-            return _worker.Start( () =>
+            return _thread.Start( () =>
             {
                 using ( var stateMachine = CreateStateMachine() )
                 {
-                    while ( _worker.CanContinue( stateMachine.IdleTimeout ) )
+                    while ( _thread.CanContinue( stateMachine.IdleTimeout ) )
                     {
                         stateMachine.Run();
                     }
@@ -102,17 +102,22 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public void StopCommunication()
         {
-            _worker.Stop();
+            _thread.Stop();
         }
 
         public void StopCommunication( TimeSpan shutdownTimeout )
         {
-            throw new NotImplementedException();
+            if ( ! _thread.Stop( shutdownTimeout ) )
+            {
+                HandleAbort();
+            }
+
+            _thread.Stop();
         }
 
         public void Shutdown()
         {
-            _worker.Shutdown();
+            _thread.Shutdown();
         }
 
         public bool WaitForConnected( TimeSpan timeout )
@@ -154,23 +159,30 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
+
+
         private bool HandleIsCommunicationOpened()
         {
-            return false;
+            return _connection.IsConnected;
         }
 
         private bool HandleOpenCommunication()
         {
-            return false;
+            return _connection.TryOpen( Configuration.Uri);
         }
 
         private void HandleCloseCommunication()
+        {
+            _connection.Dispose();
+        }
+
+        private void HandleAbort()
         {
         }
 
         private bool HandleOptions()
         {
-            return false;
+            return _connection.Options().Invoke().Succeed;
         }
 
         private bool HandleDescribe()
