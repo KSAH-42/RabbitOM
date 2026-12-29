@@ -32,6 +32,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			get => _connection.IsConnected;
 		}
 
+		public override bool IsSetup
+		{
+			get => ! string.IsNullOrWhiteSpace( _sessionId );
+		}
+
 
 
 
