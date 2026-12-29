@@ -367,3 +367,7 @@ FodyWeavers.xsd
 # NDepend
 NDependOut/
 *.ndproj
+
+# strong keys
+*.snk
+
