@@ -1,0 +1,227 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RabbitOM.Net.Rtsp.Clients.Experimentation
+{
+	using RabbitOM.Net.Sdp;
+
+	public sealed class DefaultMediaRtspSession : MediaRtspSession
+	{
+		private readonly RtspConnection _connection = new RtspConnection();
+		private readonly List<RtspTrackInfo> _tracks = new List<RtspTrackInfo>();
+		private string _sessionId;
+
+
+
+
+
+
+		public override IReadOnlyCollection<RtspTrackInfo> MediaTracks
+		{
+			get => _tracks;
+		}
+
+		public override bool IsOpened
+		{
+			get => _connection.IsOpened;
+		}
+
+		public override bool IsConnected
+		{
+			get => _connection.IsConnected;
+		}
+
+
+
+
+
+
+		public static IEnumerable<RtspTrackInfo> CreateTracksFrom( string sdp )
+		{
+			if ( ! SessionDescription.TryParse( sdp , out var descriptor ) )
+			{
+				yield break;
+			}
+
+			foreach ( var mediaDescription in descriptor.MediaDescriptions )
+			{
+				var mediaTrack = new MediaTrack( Guid.NewGuid() )
+				{
+					ControlUri = mediaDescription.Attributes.FindByName( AttributeNames.Control )?.Value ?? string.Empty,
+					Address = mediaDescription.Connection.Address,
+					Port = mediaDescription.Port,
+				};
+
+				if ( RtpMapAttributeValue.TryParse( mediaDescription.Attributes.FindByName( AttributeNames.RTPMap )?.Value, out var rtpMap ) )
+				{
+					mediaTrack.RtpMap.CopyFrom(rtpMap);
+				}
+
+				if ( FormatAttributeValue.TryParse( mediaDescription.Attributes.FindByName( AttributeNames.FormatPayload ) ?.Value, out var formatPayload ) )
+				{
+					mediaTrack.Format.CopyFrom(formatPayload);
+				}
+
+				yield return new RtspTrackInfo( mediaTrack.RtpMap.PayloadType , mediaTrack.RtpMap.Encoding , mediaTrack.RtpMap.ClockRate , mediaTrack.ControlUri , mediaTrack.Format.ProfileLevelId , mediaTrack.Format.SPS , mediaTrack.Format.PPS , mediaTrack.Format.VPS , mediaDescription.Type.ToString() );
+			}
+		}
+
+		public static RtspTrackInfo FirstTrack( IEnumerable<RtspTrackInfo> tracks , string mediaType )
+		{
+			ArgumentNullException.ThrowIfNull( tracks );
+			ArgumentNullException.ThrowIfNullOrWhiteSpace( mediaType );
+
+			return tracks.FirstOrDefault( track => StringComparer.OrdinalIgnoreCase.Equals( track.MediaType ?? string.Empty , mediaType ?? string.Empty ) );
+		}
+
+
+
+
+
+
+		public override bool Open( string uri , string userName , string password , TimeSpan timeout )
+		{
+			ArgumentNullException.ThrowIfNullOrWhiteSpace( uri );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
+
+			return _connection.TryOpen( uri , userName , password , timeout );
+		}
+
+		public override bool Options()
+		{
+			var result = _connection.Options().Invoke();
+
+            return result?.Succeed ?? false;
+		}
+
+		public override bool Describe()
+		{
+			var result = _connection.Describe().Invoke();
+
+            if ( result == null || ! result.Succeed )
+            {
+                return false;
+            }
+
+			_tracks.Clear();
+			_tracks.AddRange( CreateTracksFrom( result.Response.GetBody() ) );
+
+			return _tracks.Any();
+		}
+
+		public override bool Setup( RtspTrackInfo track )
+		{
+			ArgumentNullException.ThrowIfNull( track );
+
+			var result = _connection.Setup()
+                .As<SetupRtspInvoker>().SetDeliveryMode( RtspDeliveryMode.Tcp )
+                .As<SetupRtspInvoker>().SetTrackUri( track.ControlUri )
+                .Invoke();
+
+			if ( result == null || ! result.Succeed )
+			{
+				return false;
+			}
+
+			_sessionId = result.Response.GetHeaderSessionId();
+
+			return ! string.IsNullOrWhiteSpace( _sessionId );
+		}
+
+		public override bool Setup( RtspTrackInfo track , int port , TimeSpan timeout )
+		{
+			ArgumentNullException.ThrowIfNull( track );
+			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( port , 0 );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
+
+			var result = _connection.Setup()
+                .As<SetupRtspInvoker>().SetDeliveryMode( RtspDeliveryMode.Udp )
+				.As<SetupRtspInvoker>().SetTrackUri( track.ControlUri )
+				.As<SetupRtspInvoker>().SetUnicastPort( port )
+                .Invoke();
+
+			if ( result == null || ! result.Succeed )
+			{
+				return false;
+			}
+
+			_sessionId = result.Response.GetHeaderSessionId();
+
+			return ! string.IsNullOrWhiteSpace( _sessionId );
+		}
+
+		public override bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl , TimeSpan timeout )
+		{
+			ArgumentNullException.ThrowIfNull( track );
+			ArgumentNullException.ThrowIfNullOrWhiteSpace( multicastAddress );
+			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( port , 0 );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
+			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
+
+			var result = _connection.Setup()
+                .As<SetupRtspInvoker>().SetDeliveryMode( RtspDeliveryMode.Multicast )
+				.As<SetupRtspInvoker>().SetTrackUri( track.ControlUri )
+				.As<SetupRtspInvoker>().SetMulticastAddress( multicastAddress )
+				.As<SetupRtspInvoker>().SetMulticastPort( port )
+				.As<SetupRtspInvoker>().SetMulticastTTL( ttl )
+                .As<SetupRtspInvoker>().SetTrackUri( track.ControlUri )
+                .Invoke();
+
+			if ( result == null || ! result.Succeed )
+			{
+				return false;
+			}
+
+			_sessionId = result.Response.GetHeaderSessionId();
+
+			return ! string.IsNullOrWhiteSpace( _sessionId );
+		}
+
+		public override bool Play()
+		{
+			var result = _connection.Play().As<PlayRtspInvoker>().SetSessionId( _sessionId ).Invoke();
+
+			return result?.Succeed ?? false;
+		}
+
+		public override bool TearDown()
+		{
+			var result = _connection.TearDown().As<TearDownRtspInvoker>().SetSessionId( _sessionId ).Invoke();
+
+			return result?.Succeed ?? false;
+		}
+
+		public override bool KeepAlive( RtspKeepAliveType type )
+		{
+			var result = _connection.KeepAlive( type ).As<KeepAliveRtspInvoker>().SetSessionId( _sessionId ).Invoke();
+
+			return result?.Succeed ?? false;
+		}
+
+		public override void Close()
+		{
+			_connection.Close();
+			_tracks.Clear();
+			_sessionId = null;
+		}
+
+		public override void Abort()
+		{
+			_connection.Abort();
+			_tracks.Clear();
+			_sessionId = null;
+		}
+
+		protected override void Dispose( bool disposing )
+		{
+			if ( disposing )
+			{
+				Close();
+				_connection.Dispose();
+			}
+		}
+	}
+}

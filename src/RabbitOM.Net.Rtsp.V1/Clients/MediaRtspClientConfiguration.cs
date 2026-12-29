@@ -1,11 +1,10 @@
 ﻿using System;
 
-namespace RabbitOM.Net.Rtsp.Clients
+namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
 	public sealed class MediaRtspClientConfiguration
 	{
         public static MediaRtspClientConfiguration Empty { get; } = new MediaRtspClientConfiguration();
-
 
 
 		public string Uri { get; init; }

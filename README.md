@@ -36,13 +36,14 @@ Actually, it doesn't support hardware acceleration.
 
 # About onvif integration
 
-I have write in the past a communication library to make a deeper integration to support events from long-pulling, i/o, ptz-management and device-management( changing password, getting network settings, reboot, changing scopes). It will not be include and this library will not be released.
-It's the equivalent of odm but without analytics configuration and imaging configuration. That's the major two parts that are missing. 
-And my ambition is to recreate probably a new library that supported theses onvif profiles. This previous onvif implementation allwo to control ip-camera and onvif-recorder (including ptz/events/io) but other optimization. for instance, if you activated tls, the communication will slower with some device, and the new implementation will allow to disable the tls on the ptzserivce to make it more faster.
-But this new onvif library will not be release as well.
+I have write in the past a communication library to make a deeper integration to support events from long-pulling, i/o, ptz-management and device-management( changing password, getting network settings, reboot, changing scopes). It will not be include and this library and it will not be released.
+It's an equivalent of odm but without analytics configuration and imaging configuration. That's the major two parts which are missing. 
+And I will recreate new onvif library with new profiles.
+
 
 ![onvif](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/dev.onvif1.jpg)
 ![onvif](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/dev.onvif2.jpg)
+![onvif](https://github.com/KSAH-42/RabbitOM/blob/master/assets/Images/dev.onvif3.jpg)
 
 
 # About the actual rtsp client and how to receive packets ?

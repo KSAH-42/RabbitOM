@@ -103,6 +103,11 @@ namespace RabbitOM.Net.Rtsp.Clients
             return _proxy.TryOpen( uri , userName , password );
         }
 
+        public bool TryOpen( string uri , string userName , string password , TimeSpan timeout )
+        {
+            return _proxy.TryOpen( uri , userName , password , timeout );
+        }
+
         public void Close()
         {
             _proxy.Close();

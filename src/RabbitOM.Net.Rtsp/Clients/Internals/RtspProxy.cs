@@ -267,6 +267,11 @@ namespace RabbitOM.Net.Rtsp.Clients
 
         public bool TryOpen( string uri , string userName , string password )
         {
+            return TryOpen( uri , userName , password , null );
+        }
+
+        public bool TryOpen( string uri , string userName , string password , TimeSpan? timeout )
+        {
             if ( ! RtspUri.TryParse( uri , out RtspUri rtspUri ) )
             {
                 return false;
@@ -287,6 +292,12 @@ namespace RabbitOM.Net.Rtsp.Clients
 
                     _socket.Connect( rtspUri.Host , rtspUri.Port );
                     _socket.EnableLingerState( TimeSpan.FromSeconds( 5 ) );
+
+                    if ( timeout.HasValue )
+                    {
+                        _socket.ReceiveTimeout = timeout.Value;
+                        _socket.SendTimeout = timeout.Value;
+                    }
 
                     OnInitialized();
                 }

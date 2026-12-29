@@ -2,9 +2,7 @@
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    using RabbitOM.Threading;
-
-    public class MediaRtspClient : IDisposable
+    public abstract class MediaRtspClient : IDisposable
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
 
@@ -23,107 +21,67 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-        private readonly RtspConnection _connection;
+        public abstract bool IsConnected { get; }
 
-        private readonly BackgroundWorker _thread;
+        public abstract bool IsCommunicationStarted { get; }
 
-        private MediaRtspClientConfiguration _configuration;
+        public abstract bool IsCommunicationStopping { get; }
 
-
-
-
+        public abstract MediaRtspClientConfiguration Configuration { get; }
 
 
 
-        public MediaRtspClient()
+
+
+        public static void RaiseEvent( MediaRtspClient client , EventArgs e )
         {
-            _connection = new RtspConnection();
-            _thread = new BackgroundWorker("Rtsp - client thread");
-        }
+            ArgumentNullException.ThrowIfNull( client );
+            ArgumentNullException.ThrowIfNull( e );
 
-
-
-
-
-
-        public MediaRtspClientConfiguration Configuration
-        {
-            get => _configuration ?? MediaRtspClientConfiguration.Empty;
-        }
-
-        public bool IsConnected
-        {
-            get => _connection.IsConnected;
-        }
-
-        public bool IsCommunicationStarted
-        {
-            get => _thread.IsStarted;
-        }
-
-        public bool IsCommunicationStopping
-        {
-            get => _thread.IsStopping;
-        }
-
-
-
-
-
-
-
-        public bool Configure( MediaRtspClientConfiguration configuration )
-        {
-            ArgumentNullException.ThrowIfNull( configuration );
-
-            if ( _thread.IsStarted )
+            switch ( e )
             {
-                return false;
+                case RtspPacketReceivedEventArgs eventArgs:
+                    client.OnPacketReceived(eventArgs);
+                    break;
+
+                case RtspClientCommunicationStartedEventArgs eventArgs:
+                    client.OnCommunicationStarted(eventArgs);
+                    break;
+
+                case RtspClientCommunicationStoppedEventArgs eventArgs:
+                    client.OnCommunicationStopped(eventArgs);
+                    break;
+
+                case RtspClientConnectedEventArgs eventArgs:
+                    client.OnConnected(eventArgs);
+                    break;
+
+                case RtspClientDisconnectedEventArgs eventArgs:
+                    client.OnDisconnected(eventArgs);
+                    break;
+
+                case RtspClientErrorEventArgs eventArgs:
+                    client.OnError(eventArgs);
+                    break;
             }
-
-            _configuration = configuration;
-
-            return true;
         }
 
-        public bool StartCommunication()
-        {
-            return _thread.Start( () =>
-            {
-                using ( var stateMachine = CreateStateMachine() )
-                {
-                    while ( _thread.CanContinue( stateMachine.IdleTimeout ) )
-                    {
-                        stateMachine.Run();
-                    }
-                }
-            } );
-        }
 
-        public void StopCommunication()
-        {
-            _thread.Stop();
-        }
 
-        public void StopCommunication( TimeSpan shutdownTimeout )
-        {
-            if ( ! _thread.Stop( shutdownTimeout ) )
-            {
-                HandleAbort();
-            }
 
-            _thread.Stop();
-        }
 
-        public void Shutdown()
-        {
-            _thread.Shutdown();
-        }
 
-        public bool WaitForConnected( TimeSpan timeout )
-        {
-            return _connection.WaitForConnected( timeout );
-        }
+        public abstract bool Configure( MediaRtspClientConfiguration configuration );
+
+        public abstract bool StartCommunication();
+
+        public abstract void StopCommunication();
+
+        public abstract void StopCommunication( TimeSpan shutdownTimeout );
+
+        public abstract void Shutdown();
+
+        public abstract bool WaitForConnected( TimeSpan timeout );
 
         public void Dispose()
         {
@@ -133,88 +91,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         protected virtual void Dispose( bool disposing )
         {
-            if ( disposing )
-            {
-                _connection.Dispose();
-            }
         }
-
-        protected RtspStateMachine CreateStateMachine()
-        {
-            return new MediaRtspStateMachine()
-            {
-                IsCommunicationOpenedMethod = HandleIsCommunicationOpened,
-                OpenCommunicationMethod = HandleOpenCommunication,
-                CloseCommunicationMethod = HandleCloseCommunication,
-                OptionsMethod = HandleOptions,
-                DescribeMethod = HandleDescribe,
-                SetupMethod = HandleSetup,
-                PlayMethod = HandlePlay,
-                TearDownMethod = HandleTearDown,
-                KeepAliveMethod = Configuration.KeepAliveType == RtspKeepAliveType.Options ? HandleOptions : Configuration.KeepAliveType == RtspKeepAliveType.GetParameter ? HandleGetParameter : HandleSetParameter,
-                RetriesInterval = Configuration.RetriesInterval,
-                KeepAliveInterval = Configuration.KeepAliveInterval,
-            };
-        }
-
-
-
-
-
-        private bool HandleIsCommunicationOpened()
-        {
-            return _connection.IsConnected;
-        }
-
-        private bool HandleOpenCommunication()
-        {
-            return _connection.TryOpen( Configuration.Uri);
-        }
-
-        private void HandleCloseCommunication()
-        {
-            _connection.Dispose();
-        }
-
-        private void HandleAbort()
-        {
-        }
-
-        private bool HandleOptions()
-        {
-            return _connection.Options().Invoke().Succeed;
-        }
-
-        private bool HandleDescribe()
-        {
-            return false;
-        }
-
-        private bool HandleSetup()
-        {
-            return false;
-        }
-
-        private bool HandlePlay()
-        {
-            return false;
-        }
-
-        private bool HandleTearDown()
-        {
-            return false;
-        }
-
-        private bool HandleGetParameter()
-        {
-            return false;
-        }
-
-        private bool HandleSetParameter()
-        {
-            return false;
-        }
-
 
 
 

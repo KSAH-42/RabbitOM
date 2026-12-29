@@ -34,6 +34,8 @@ namespace RabbitOM.Net.Rtsp
 
         private readonly string _vps;
 
+        private readonly string _mediaType;
+
         
         
 
@@ -59,7 +61,8 @@ namespace RabbitOM.Net.Rtsp
         /// <param name="sps">the sps</param>
         /// <param name="pps">the pps</param>
         /// <param name="vps">the vps</param>
-        public RtspTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps)
+        /// <param name="mediaType">the media type</param>
+        public RtspTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps , string mediaType)
         {
             _payloadType = payloadType;
             _encoder     = encoder;
@@ -69,6 +72,7 @@ namespace RabbitOM.Net.Rtsp
             _sps         = sps;
             _pps         = pps;
             _vps         = vps;
+            _mediaType   = mediaType;
         }
 
 
@@ -142,6 +146,14 @@ namespace RabbitOM.Net.Rtsp
             get => _vps ?? string.Empty;
         }
 
+        /// <summary>
+        /// Gets the media type
+        /// </summary>
+        public string MediaType
+        {
+            get => _mediaType ?? string.Empty;
+        }
+
 
 
 
@@ -162,7 +174,7 @@ namespace RabbitOM.Net.Rtsp
         /// <returns>returns an instance</returns>
         public static RtspTrackInfo NewVideoTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps)
         {
-            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, sps, pps, vps);
+            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, sps, pps, vps , "video" );
         }
 
         /// <summary>
@@ -176,7 +188,7 @@ namespace RabbitOM.Net.Rtsp
         /// <returns>returns an instance</returns>
         public static RtspTrackInfo NewAudioTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId)
         {
-            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, string.Empty, string.Empty, string.Empty);
+            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, string.Empty, string.Empty, string.Empty , "audio" );
         }
 
         
