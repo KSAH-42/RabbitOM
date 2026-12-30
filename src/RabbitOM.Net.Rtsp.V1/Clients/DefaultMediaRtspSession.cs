@@ -11,7 +11,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 	public sealed class DefaultMediaRtspSession : MediaRtspSession
 	{
 		private readonly IRtspConnection _connection;
-		private ImmutableList<RtspTrackInfo> _tracks;
+		private ImmutableDictionary<Guid,RtspTrackInfo> _tracks;
 		private string _sessionId;
 
 
@@ -31,9 +31,9 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public override IReadOnlyList<RtspTrackInfo> MediaTracks
+		public override IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
 		{
-			get => _tracks ?? ImmutableList<RtspTrackInfo>.Empty;
+			get => _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
 		}
 
 		public override bool IsOpened
@@ -82,7 +82,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 					mediaTrack.Format.CopyFrom(formatPayload);
 				}
 
-				yield return new RtspTrackInfo( mediaTrack.RtpMap.PayloadType , mediaTrack.RtpMap.Encoding , mediaTrack.RtpMap.ClockRate , mediaTrack.ControlUri , mediaTrack.Format.ProfileLevelId , mediaTrack.Format.SPS , mediaTrack.Format.PPS , mediaTrack.Format.VPS , mediaDescription.Type.ToString() );
+				yield return new RtspTrackInfo( mediaTrack.UniqueId , mediaTrack.RtpMap.PayloadType , mediaTrack.RtpMap.Encoding , mediaTrack.RtpMap.ClockRate , mediaTrack.ControlUri , mediaTrack.Format.ProfileLevelId , mediaTrack.Format.SPS , mediaTrack.Format.PPS , mediaTrack.Format.VPS , mediaDescription.Type.ToString() );
 			}
 		}
 
@@ -145,7 +145,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
                 return false;
             }
 
-			_tracks = CreateTracksFrom( result.Response.GetBody() ).ToImmutableList();
+			_tracks = CreateTracksFrom( result.Response.GetBody() ).ToImmutableDictionary( element => element.UniqueId , element => element );
 
 			Debug.Assert( _tracks != null );
 

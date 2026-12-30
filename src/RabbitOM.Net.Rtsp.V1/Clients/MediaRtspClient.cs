@@ -30,7 +30,9 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public abstract MediaRtspClientConfiguration Configuration { get; }
 
-        public abstract IReadOnlyList<RtspTrackInfo> MediaTracks { get; }
+        public abstract IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks { get; }
+
+        public abstract Guid? SelectedTrack { get; }
 
 
 
@@ -94,6 +96,31 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         protected virtual void Dispose( bool disposing )
         {
+        }
+
+        protected virtual MediaRtspStateMachine CreateStateMachine()
+        {
+            // if we remove handler, etc.. and inject the session object
+            // this class need the config, and increase coupling if we inject, config class, the session class, etc...
+
+            return new MediaRtspStateMachine()
+            {
+                RetryTimeout = Configuration.RetryInterval,
+                KeepAliveTimeout = Configuration.KeepAliveInterval,
+
+                IsSetupMethod  = () => throw new NotImplementedException() ,
+                IsCommunicationOpenedMethod = () => throw new NotImplementedException(),
+
+                OpenCommunicationMethod = () => throw new NotImplementedException(),
+                CloseCommunicationMethod = () => throw new NotImplementedException(),
+
+                OptionsMethod = () => throw new NotImplementedException(),
+                DescribeMethod = () => throw new NotImplementedException(),
+                SetupMethod = () => throw new NotImplementedException(),
+                PlayMethod = () => throw new NotImplementedException(),
+                TearDownMethod = () => throw new NotImplementedException(),
+                KeepAliveMethod = () => throw new NotImplementedException(),
+            };
         }
 
 

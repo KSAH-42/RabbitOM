@@ -10,6 +10,7 @@ namespace RabbitOM
         public void AddAction( Action action )
         {
             ArgumentNullException.ThrowIfNull( action );
+
             _actions.Push( action );
         }
 

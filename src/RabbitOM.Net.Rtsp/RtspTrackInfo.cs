@@ -13,8 +13,9 @@ namespace RabbitOM.Net.Rtsp
         {
         }
 
-        public RtspTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps , string mediaType)
+        public RtspTrackInfo( Guid uniqueId , byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps , string mediaType)
         {
+            UniqueId    = uniqueId;
             PayloadType = payloadType;
             ClockRate   = clockRate;
             Encoder     = encoder ?? string.Empty;
@@ -28,6 +29,7 @@ namespace RabbitOM.Net.Rtsp
 
 
 
+        public Guid UniqueId { get; }
 
         public byte PayloadType { get; }
 
@@ -52,12 +54,12 @@ namespace RabbitOM.Net.Rtsp
 
         public static RtspTrackInfo NewVideoTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId, string sps, string pps, string vps)
         {
-            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, sps, pps, vps , "video" );
+            return new RtspTrackInfo( Guid.NewGuid() , payloadType, encoder, clockRate, controlUri, profileId, sps, pps, vps , "video" );
         }
 
         public static RtspTrackInfo NewAudioTrackInfo(byte payloadType, string encoder, uint clockRate, string controlUri, string profileId)
         {
-            return new RtspTrackInfo(payloadType, encoder, clockRate, controlUri, profileId, string.Empty, string.Empty, string.Empty , "audio" );
+            return new RtspTrackInfo( Guid.NewGuid() , payloadType, encoder, clockRate, controlUri, profileId, string.Empty, string.Empty, string.Empty , "audio" );
         }
 
 

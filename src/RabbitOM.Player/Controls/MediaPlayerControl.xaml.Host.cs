@@ -49,7 +49,9 @@ namespace RabbitOM.Player.Controls
                     _completionHandle.Set();
 
                     // TODO: finish the implementation, and remove the CanContinue()
-                    _worker.CanContinue();
+                    
+                    // implemenent also the VisualTree and run the STA message pump
+                    _worker.CanContinue(); // <-- to be removed
                 } ) )
                 {
                     _completionHandle.Wait();
