@@ -8,8 +8,8 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 	public sealed class DefaultMediaRtspSession : MediaRtspSession
 	{
-		private readonly RtspConnection _connection = new RtspConnection();
-		private readonly List<RtspTrackInfo> _tracks = new List<RtspTrackInfo>();
+		private readonly IRtspConnection _connection;
+		private readonly List<RtspTrackInfo> _tracks;
 		private string _sessionId;
 
 
@@ -17,7 +17,20 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public override IReadOnlyCollection<RtspTrackInfo> MediaTracks
+		public DefaultMediaRtspSession( IRtspConnection connection )
+		{
+			ArgumentNullException.ThrowIfNull( connection );
+
+			_connection = connection;
+			_tracks = new List<RtspTrackInfo>();
+		}
+
+
+
+
+
+
+		public override IReadOnlyList<RtspTrackInfo> MediaTracks
 		{
 			get => _tracks;
 		}

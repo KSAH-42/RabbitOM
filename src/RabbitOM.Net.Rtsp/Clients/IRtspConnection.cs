@@ -54,6 +54,8 @@ namespace RabbitOM.Net.Rtsp.Clients
 
         bool TryOpen( string uri , string userName , string password );
 
+        bool TryOpen( string uri , string userName , string password , TimeSpan timeout );
+
         void Close();
 
         void Abort();
