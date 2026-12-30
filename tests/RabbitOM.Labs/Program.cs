@@ -26,7 +26,12 @@ namespace RabbitOM.Labs
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-	public sealed class MediaRtspStateMachine : IDisposable
+	// by definition a finite state machine used used a state to control an execution flow
+	// here it's not the case, the reason come from to reduce the number of classe.
+	// normally a FSM is basically a switch case binds to methods and method change the current state.
+	// for instance DDD is good, but like multithreading it's introduce drawback. DDD increase the number classes. Threading introduce race conditions issues and so on.
+
+	public class MediaRtspStateMachine : IDisposable
 	{
 		public required TimeSpan RetryTimeout { get; init; }
 		public required TimeSpan KeepAliveTimeout { get; init; }
@@ -44,7 +49,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public required Func<bool> KeepAliveMethod { get; init; }
 
 
-		public void Run()
+		public virtual void Run()
 		{
 			if ( IsCommunicationOpenedMethod() )
 			{
@@ -60,37 +65,39 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			{
 				IdleTimeout = RetryTimeout;
 
-				if (  OpenCommunicationMethod() )
+				if ( ! OpenCommunicationMethod() )
 				{
-					var rollback = new ActionRollbacker();
-
-					rollback.AddAction( CloseCommunicationMethod );
-
-					if ( ! OptionsMethod() )
-					{
-						return;
-					}
-
-					if ( ! DescribeMethod() )
-					{
-						return;
-					}
-
-					if ( ! SetupMethod() )
-					{
-						return;
-					}
-
-					rollback.AddAction( () => TearDownMethod() );
-
-					if ( ! PlayMethod() )
-					{
-						return;
-					}
-
-					rollback.RemoveActions();
-					IdleTimeout = KeepAliveTimeout;
+					return;
 				}
+
+				var rollback = new ActionRollbacker();
+
+				rollback.AddAction( CloseCommunicationMethod );
+
+				if ( ! OptionsMethod() )
+				{
+					return;
+				}
+
+				if ( ! DescribeMethod() )
+				{
+					return;
+				}
+
+				if ( ! SetupMethod() )
+				{
+					return;
+				}
+
+				rollback.AddAction( () => TearDownMethod() );
+
+				if ( ! PlayMethod() )
+				{
+					return;
+				}
+
+				rollback.RemoveActions();
+				IdleTimeout = KeepAliveTimeout;
 			}
 		}
 
