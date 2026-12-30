@@ -30,7 +30,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public abstract MediaRtspClientConfiguration Configuration { get; }
 
-        public abstract IReadOnlyList<RtspTrackInfo> Tracks { get; }
+        public abstract IReadOnlyList<RtspTrackInfo> MediaTracks { get; }
 
 
 

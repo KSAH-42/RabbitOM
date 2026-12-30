@@ -14,6 +14,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+	  <ProjectReference Include="..\..\src\RabbitOM.Net.Rtsp.V1\RabbitOM.Net.Rtsp.V1.csproj" />
+	  <ProjectReference Include="..\..\src\RabbitOM.Net.Rtsp\RabbitOM.Net.Rtsp.csproj" />
+	  <ProjectReference Include="..\..\src\RabbitOM.Net.Sdp\RabbitOM.Net.Sdp.csproj" />
+	  <ProjectReference Include="..\..\src\RabbitOM.Threading\RabbitOM.Threading.csproj" />
 	  <ProjectReference Include="..\..\src\RabbitOM\RabbitOM.csproj" />
   </ItemGroup>
 	

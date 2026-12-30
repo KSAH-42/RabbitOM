@@ -6,7 +6,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
     public abstract class MediaRtspSession : IDisposable
 	{
-		public abstract IReadOnlyCollection<RtspTrackInfo> MediaTracks { get; }
+		public abstract IReadOnlyList<RtspTrackInfo> MediaTracks { get; }
 		public abstract bool IsOpened { get; }
 		public abstract bool IsConnected { get; }
 		public abstract bool IsSetup { get; }

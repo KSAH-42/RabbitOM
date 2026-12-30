@@ -17,7 +17,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public TimeSpan SendTimeout { get; init; }
 
-        public TimeSpan RetriesInterval { get; init; }
+        public TimeSpan RetryInterval { get; init; }
 
         public TimeSpan KeepAliveInterval { get; init; }
 
