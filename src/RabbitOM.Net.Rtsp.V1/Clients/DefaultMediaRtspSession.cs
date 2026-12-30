@@ -116,6 +116,14 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			return _tracks.Any();
 		}
 
+		public override void EnsureSetup()
+		{
+			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				throw new InvalidOperationException( "the session id is already been set" );
+			}
+		}
+
 		public override bool Setup( RtspTrackInfo track )
 		{
 			ArgumentNullException.ThrowIfNull( track );
@@ -183,6 +191,14 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			_sessionId = result.Response.GetHeaderSessionId();
 
 			return ! string.IsNullOrWhiteSpace( _sessionId );
+		}
+
+		public override void EnsurePlay()
+		{
+			if ( string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				throw new InvalidOperationException( "no session id has been returns from the server. Ensure that a setup request has been initiated" );
+			}
 		}
 
 		public override bool Play()
