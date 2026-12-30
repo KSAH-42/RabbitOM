@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -125,7 +126,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 			_tracks = CreateTracksFrom( result.Response.GetBody() ).ToImmutableList();
 
-			System.Diagnostics.Debug.Assert( _tracks != null );
+			Debug.Assert( _tracks != null );
 
 			return _tracks.Any();
 		}
@@ -244,7 +245,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public override void Close()
 		{
 			_connection.Close();
-			_tracks.Clear();
+			_tracks = null;
 			_sessionId = null;
 		}
 
