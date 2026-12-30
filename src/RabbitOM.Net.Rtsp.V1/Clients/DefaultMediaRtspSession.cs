@@ -163,12 +163,10 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			return ! string.IsNullOrWhiteSpace( _sessionId );
 		}
 
-		public override bool Setup( RtspTrackInfo track , int port , TimeSpan timeout )
+		public override bool Setup( RtspTrackInfo track , int port )
 		{
 			ArgumentNullException.ThrowIfNull( track );
 			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( port , 0 );
-			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
-			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
 
 			var result = _connection.Setup()
                 .As<SetupRtspInvoker>().SetDeliveryMode( RtspDeliveryMode.Udp )
@@ -186,13 +184,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			return ! string.IsNullOrWhiteSpace( _sessionId );
 		}
 
-		public override bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl , TimeSpan timeout )
+		public override bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl )
 		{
 			ArgumentNullException.ThrowIfNull( track );
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( multicastAddress );
 			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( port , 0 );
-			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
-			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
 
 			var result = _connection.Setup()
                 .As<SetupRtspInvoker>().SetDeliveryMode( RtspDeliveryMode.Multicast )
@@ -252,7 +248,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public override void Abort()
 		{
 			_connection.Abort();
-			_tracks.Clear();
+			_tracks = null;
 			_sessionId = null;
 		}
 

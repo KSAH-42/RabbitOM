@@ -19,8 +19,8 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public abstract bool Describe();
 		public abstract void EnsureSetup();
 		public abstract bool Setup( RtspTrackInfo track );
-		public abstract bool Setup( RtspTrackInfo track , int port , TimeSpan timeout );
-		public abstract bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl , TimeSpan timeout );
+		public abstract bool Setup( RtspTrackInfo track , int port );
+		public abstract bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl );
 		public abstract void EnsurePlay();
 		public abstract bool Play();
 		public abstract bool TearDown();

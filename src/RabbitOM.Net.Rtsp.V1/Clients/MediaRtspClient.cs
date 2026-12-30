@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
@@ -28,6 +29,8 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         public abstract bool IsCommunicationStopping { get; }
 
         public abstract MediaRtspClientConfiguration Configuration { get; }
+
+        public abstract IReadOnlyList<RtspTrackInfo> Tracks { get; }
 
 
 
@@ -81,7 +84,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public abstract void Shutdown();
 
-        public abstract bool WaitForConnected( TimeSpan timeout );
+        public abstract bool WaitForConnection( TimeSpan timeout );
 
         public void Dispose()
         {
