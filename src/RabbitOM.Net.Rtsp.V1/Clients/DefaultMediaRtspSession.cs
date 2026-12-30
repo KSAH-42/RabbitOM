@@ -99,6 +99,27 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
+		public override void EnsureSetup()
+		{
+			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				throw new InvalidOperationException( "the session id is already been set" );
+			}
+
+			if ( _tracks == null || _tracks.Count == 0 )
+			{
+				throw new InvalidOperationException( "not tracks available. Describe request should be initiated before." );
+			}
+		}
+
+		public override void EnsurePlay()
+		{
+			if ( string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				throw new InvalidOperationException( "no session id has been returns from the server. Ensure that a setup request has been initiated" );
+			}
+		}
+
 		public override bool Open( string uri , string userName , string password , TimeSpan timeout )
 		{
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( uri );
@@ -129,19 +150,6 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			Debug.Assert( _tracks != null );
 
 			return _tracks.Any();
-		}
-
-		public override void EnsureSetup()
-		{
-			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
-			{
-				throw new InvalidOperationException( "the session id is already been set" );
-			}
-
-			if ( _tracks == null || _tracks.Count == 0 )
-			{
-				throw new InvalidOperationException( "not tracks available. Describe request should be initiated before." );
-			}
 		}
 
 		public override bool Setup( RtspTrackInfo track )
@@ -207,14 +215,6 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			_sessionId = result.Response.GetHeaderSessionId();
 
 			return ! string.IsNullOrWhiteSpace( _sessionId );
-		}
-
-		public override void EnsurePlay()
-		{
-			if ( string.IsNullOrWhiteSpace( _sessionId ) )
-			{
-				throw new InvalidOperationException( "no session id has been returns from the server. Ensure that a setup request has been initiated" );
-			}
 		}
 
 		public override bool Play()

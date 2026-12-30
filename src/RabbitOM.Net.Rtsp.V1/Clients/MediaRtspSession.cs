@@ -12,16 +12,14 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public abstract bool IsSetup { get; }
 
 
-
-
+		public abstract void EnsureSetup();
+		public abstract void EnsurePlay();
 		public abstract bool Open( string uri , string userName , string password , TimeSpan timeout );
 		public abstract bool Options();
 		public abstract bool Describe();
-		public abstract void EnsureSetup();
 		public abstract bool Setup( RtspTrackInfo track );
 		public abstract bool Setup( RtspTrackInfo track , int port );
 		public abstract bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl );
-		public abstract void EnsurePlay();
 		public abstract bool Play();
 		public abstract bool TearDown();
 		public abstract bool KeepAlive( RtspKeepAliveType type );

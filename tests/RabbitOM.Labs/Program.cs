@@ -198,7 +198,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		public override bool WaitForConnection( TimeSpan timeout )
 		{
-			return _connection.WaitForConnected( timeout );
+			return _connection.WaitForConnected( timeout );	// todo: use event handle instead
 		}
 
 		protected override void Dispose( bool disposing )
