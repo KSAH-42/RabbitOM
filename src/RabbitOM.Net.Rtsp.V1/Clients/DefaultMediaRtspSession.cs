@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
@@ -9,7 +10,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 	public sealed class DefaultMediaRtspSession : MediaRtspSession
 	{
 		private readonly IRtspConnection _connection;
-		private readonly List<RtspTrackInfo> _tracks;
+		private ImmutableList<RtspTrackInfo> _tracks;
 		private string _sessionId;
 
 
@@ -22,7 +23,6 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			ArgumentNullException.ThrowIfNull( connection );
 
 			_connection = connection;
-			_tracks = new List<RtspTrackInfo>();
 		}
 
 
@@ -32,7 +32,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		public override IReadOnlyList<RtspTrackInfo> MediaTracks
 		{
-			get => _tracks;
+			get => _tracks ?? ImmutableList<RtspTrackInfo>.Empty;
 		}
 
 		public override bool IsOpened
@@ -123,8 +123,9 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
                 return false;
             }
 
-			_tracks.Clear();
-			_tracks.AddRange( CreateTracksFrom( result.Response.GetBody() ) );
+			_tracks = CreateTracksFrom( result.Response.GetBody() ).ToImmutableList();
+
+			System.Diagnostics.Debug.Assert( _tracks != null );
 
 			return _tracks.Any();
 		}
@@ -134,6 +135,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
 			{
 				throw new InvalidOperationException( "the session id is already been set" );
+			}
+
+			if ( _tracks == null || _tracks.Count == 0 )
+			{
+				throw new InvalidOperationException( "not tracks available. Describe request should be initiated before." );
 			}
 		}
 
