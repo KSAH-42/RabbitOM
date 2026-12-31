@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    public abstract class MediaRtspClient : IDisposable
+    using RabbitOM.Threading;
+
+	public abstract class MediaRtspClient : IDisposable
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
 
@@ -20,20 +23,42 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
+        protected readonly MediaRtspNetworkSession _networkSession = new MediaRtspNetworkSession( new RtspConnection() );
+        private readonly BackgroundWorker _thread = new BackgroundWorker("Rtsp - client thread");
+        private MediaRtspClientConfiguration _configuration;
 
 
-        public abstract bool IsConnected { get; }
 
-        public abstract bool IsCommunicationStarted { get; }
 
-        public abstract bool IsCommunicationStopping { get; }
+        public bool IsCommunicationStarted
+        {
+            get => _thread.IsStarted;
+        }
 
-        public abstract MediaRtspClientConfiguration Configuration { get; }
+        public bool IsCommunicationStopping
+        {
+            get => _thread.IsStopping;
+        }
 
-        public abstract IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks { get; }
+        public bool IsConnected
+        {
+            get => _networkSession.IsConnected;
+        }
 
-        public abstract Guid? SelectedTrack { get; }
+        public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
+        {
+            get => _networkSession.MediaTracks;
+        }
 
+        public Guid? SelectedTrack
+        {
+            get => _networkSession.SelectedTrack?.UniqueId;
+        }
+
+        public MediaRtspClientConfiguration Configuration
+        {
+            get => _configuration ?? MediaRtspClientConfiguration.Empty;
+        }
 
 
 
@@ -68,25 +93,68 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
                 case RtspClientErrorEventArgs eventArgs:
                     client.OnError(eventArgs);
                     break;
+
+                default:
+                    Debug.Assert( false , $"The event {e.GetType()} is not supported" );
+                    break;
             }
         }
 
 
 
 
+        public bool Configure( MediaRtspClientConfiguration configuration )
+        {
+            ArgumentNullException.ThrowIfNull( configuration );
 
+            if ( _thread.IsStarted )
+            {
+                return false;
+            }
 
-        public abstract bool Configure( MediaRtspClientConfiguration configuration );
+            _configuration = configuration;
 
-        public abstract bool StartCommunication();
+            return true;
+        }
 
-        public abstract void StopCommunication();
+        public bool StartCommunication()
+        {
+            return _thread.Start( () =>
+            {
+                using ( var runner = new MediaRtspStateMachineRunner( CreateStateMachine() ) { KeepAliveInterval = Configuration.KeepAliveInterval , RetryInterval = Configuration.RetryInterval } )
+                {
+                    while ( _thread.CanContinue( runner.IdleTimeout ) )
+                    {
+                        runner.Run();
+                    }
+                }
+            } );
+        }
 
-        public abstract void StopCommunication( TimeSpan shutdownTimeout );
+        public void StopCommunication()
+        {
+            _thread.Stop();
+        }
 
-        public abstract void Shutdown();
+        public void StopCommunication( TimeSpan shutdownTimeout )
+        {
+            if ( ! _thread.Stop( shutdownTimeout ) )
+            {
+                _networkSession.Abort();
+            }
 
-        public abstract bool WaitForConnection( TimeSpan timeout );
+            _thread.Stop();
+        }
+
+        public void Shutdown()
+        {
+            _thread.Shutdown();
+        }
+
+        public bool WaitForConnection( TimeSpan timeout )
+        {
+            return _networkSession.WaitForConnection( timeout );
+        }
 
         public void Dispose()
         {
@@ -96,38 +164,17 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         protected virtual void Dispose( bool disposing )
         {
-        }
-
-        protected virtual MediaRtspStateMachine CreateStateMachine()
-        {
-            // if we remove handler, etc.. and inject the session object
-            // this class need the config, and increase coupling if we inject, config class, the session class, etc...
-            // create a sealed class InnerSession {} or RtspNetworkSession {}
-            // create an interface IMediaSession { }
-            // create TcpMediaSession
-            // create UdpMediaSession
-            // create MulticastMediaSession
-            // inject IMediaSession into the MediaRtspStateMachine and run
-            return new MediaRtspStateMachine()
+            if ( disposing )
             {
-                RetryTimeout = Configuration.RetryInterval,
-                KeepAliveTimeout = Configuration.KeepAliveInterval,
-
-                IsSetupMethod  = () => throw new NotImplementedException() ,
-                IsCommunicationOpenedMethod = () => throw new NotImplementedException(),
-
-                OpenCommunicationMethod = () => throw new NotImplementedException(),
-                CloseCommunicationMethod = () => throw new NotImplementedException(),
-
-                OptionsMethod = () => throw new NotImplementedException(),
-                DescribeMethod = () => throw new NotImplementedException(),
-                SetupMethod = () => throw new NotImplementedException(),
-                PlayMethod = () => throw new NotImplementedException(),
-                TearDownMethod = () => throw new NotImplementedException(),
-                KeepAliveMethod = () => throw new NotImplementedException(),
-            };
+                _thread.Stop();
+                _networkSession.Dispose();
+            }
         }
 
+        protected virtual IStateMachine CreateStateMachine()
+        {
+            return new MediaRtspStateMachine( _networkSession , Configuration );
+        }
 
 
 

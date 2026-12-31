@@ -3,9 +3,14 @@ using System.Collections.Generic;
 
 namespace RabbitOM
 {
-    public sealed class ActionRollbacker : IDisposable
+    public struct ActionRollbacker : IDisposable
     {
-        private readonly Stack<Action> _actions = new Stack<Action>();
+        private readonly Stack<Action> _actions;
+
+        public ActionRollbacker()
+        {
+            _actions = new Stack<Action>();
+        }
 
         public void AddAction( Action action )
         {

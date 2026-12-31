@@ -8,10 +8,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
 	using RabbitOM.Net.Sdp;
 
-	public sealed class DefaultMediaRtspSession : MediaRtspSession
+	public sealed class MediaRtspNetworkSession : IDisposable
 	{
 		private readonly IRtspConnection _connection;
 		private ImmutableDictionary<Guid,RtspTrackInfo> _tracks;
+		private RtspTrackInfo _selectedTrack;
 		private string _sessionId;
 
 
@@ -19,7 +20,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public DefaultMediaRtspSession( IRtspConnection connection )
+		public MediaRtspNetworkSession( IRtspConnection connection )
 		{
 			ArgumentNullException.ThrowIfNull( connection );
 
@@ -31,22 +32,27 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public override IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
+		public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
 		{
 			get => _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
 		}
 
-		public override bool IsOpened
+		public RtspTrackInfo SelectedTrack
+		{
+			get => _selectedTrack;
+		}
+
+		public bool IsOpened
 		{
 			get => _connection.IsOpened;
 		}
 
-		public override bool IsConnected
+		public bool IsConnected
 		{
 			get => _connection.IsConnected;
 		}
 
-		public override bool IsSetup
+		public bool IsSetup
 		{
 			get => ! string.IsNullOrWhiteSpace( _sessionId );
 		}
@@ -86,7 +92,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			}
 		}
 
-		public static RtspTrackInfo FirstTrack( IEnumerable<RtspTrackInfo> tracks , string mediaType )
+		public static RtspTrackInfo SelectTrack( IEnumerable<RtspTrackInfo> tracks , string mediaType )
 		{
 			ArgumentNullException.ThrowIfNull( tracks );
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( mediaType );
@@ -99,7 +105,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public override void EnsureSetup()
+		public void EnsureSetup()
 		{
 			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
 			{
@@ -112,7 +118,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			}
 		}
 
-		public override void EnsurePlay()
+		public void EnsurePlay()
 		{
 			if ( string.IsNullOrWhiteSpace( _sessionId ) )
 			{
@@ -120,7 +126,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			}
 		}
 
-		public override bool Open( string uri , string userName , string password , TimeSpan timeout )
+		public bool Open( string uri , string userName , string password , TimeSpan timeout )
 		{
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( uri );
 			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
@@ -129,14 +135,19 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			return _connection.TryOpen( uri , userName , password , timeout );
 		}
 
-		public override bool Options()
+		public bool WaitForConnection( TimeSpan timeout )
+		{
+			return _connection.WaitForConnected( timeout );
+		}
+
+		public bool Options()
 		{
 			var result = _connection.Options().Invoke();
 
             return result?.Succeed ?? false;
 		}
 
-		public override bool Describe()
+		public bool Describe()
 		{
 			var result = _connection.Describe().Invoke();
 
@@ -152,7 +163,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			return _tracks.Any();
 		}
 
-		public override bool Setup( RtspTrackInfo track )
+		public bool Setup( RtspTrackInfo track )
 		{
 			ArgumentNullException.ThrowIfNull( track );
 
@@ -168,10 +179,17 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 			_sessionId = result.Response.GetHeaderSessionId();
 
-			return ! string.IsNullOrWhiteSpace( _sessionId );
+			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				return false;
+			}
+
+			_selectedTrack = track;
+
+			return true;
 		}
 
-		public override bool Setup( RtspTrackInfo track , int port )
+		public bool Setup( RtspTrackInfo track , int port )
 		{
 			ArgumentNullException.ThrowIfNull( track );
 			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( port , 0 );
@@ -189,10 +207,17 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 			_sessionId = result.Response.GetHeaderSessionId();
 
-			return ! string.IsNullOrWhiteSpace( _sessionId );
+			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				return false;
+			}
+
+			_selectedTrack = track;
+
+			return true;
 		}
 
-		public override bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl )
+		public bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl )
 		{
 			ArgumentNullException.ThrowIfNull( track );
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( multicastAddress );
@@ -214,51 +239,57 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 			_sessionId = result.Response.GetHeaderSessionId();
 
-			return ! string.IsNullOrWhiteSpace( _sessionId );
+			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			{
+				return false;
+			}
+
+			_selectedTrack = track;
+
+			return true;
 		}
 
-		public override bool Play()
+		public bool Play()
 		{
 			var result = _connection.Play().As<PlayRtspInvoker>().SetSessionId( _sessionId ).Invoke();
 
 			return result?.Succeed ?? false;
 		}
 
-		public override bool TearDown()
+		public bool TearDown()
 		{
 			var result = _connection.TearDown().As<TearDownRtspInvoker>().SetSessionId( _sessionId ).Invoke();
 
 			return result?.Succeed ?? false;
 		}
 
-		public override bool KeepAlive( RtspKeepAliveType type )
+		public bool KeepAlive( RtspKeepAliveType type )
 		{
 			var result = _connection.KeepAlive( type ).As<KeepAliveRtspInvoker>().SetSessionId( _sessionId ).Invoke();
 
 			return result?.Succeed ?? false;
 		}
 
-		public override void Close()
+		public void Close()
 		{
 			_connection.Close();
 			_tracks = null;
+			_selectedTrack = null;
 			_sessionId = null;
 		}
 
-		public override void Abort()
+		public void Abort()
 		{
 			_connection.Abort();
 			_tracks = null;
+			_selectedTrack = null;
 			_sessionId = null;
 		}
 
-		protected override void Dispose( bool disposing )
+		public void Dispose()
 		{
-			if ( disposing )
-			{
-				Close();
-				_connection.Dispose();
-			}
+			Close();
+			_connection.Dispose();
 		}
 	}
 }

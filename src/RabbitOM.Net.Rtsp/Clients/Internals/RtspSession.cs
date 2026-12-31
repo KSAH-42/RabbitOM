@@ -328,5 +328,5 @@ namespace RabbitOM.Net.Rtsp.Clients
                 _dispatcher.DispatchEvent( new RtspClientErrorEventArgs( exception.ErrorCode , exception.Message ) );
             }
         }
-    }
+	}
 }
