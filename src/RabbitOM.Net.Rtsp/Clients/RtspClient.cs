@@ -15,6 +15,7 @@ namespace RabbitOM.Net.Rtsp.Clients
         {
             _session = new RtspSession( this );
             _thread = new BackgroundWorker("Rtsp - client thread");
+            _session.Dispatcher.Run();
         }
 
 
@@ -90,7 +91,6 @@ namespace RabbitOM.Net.Rtsp.Clients
         {
             return _thread.Start( () =>
             {
-                _session.Dispatcher.Run();
                 _session.Dispatcher.DispatchEvent( new RtspClientCommunicationStartedEventArgs() );
 
                 using ( var host = new RtspClientSessionHost( _session ) )
@@ -102,7 +102,6 @@ namespace RabbitOM.Net.Rtsp.Clients
                 }
 
                 _session.Dispatcher.DispatchEvent( new RtspClientCommunicationStoppedEventArgs() );
-                _session.Dispatcher.Terminate();
             } );
         }
 
@@ -129,6 +128,7 @@ namespace RabbitOM.Net.Rtsp.Clients
         public void Dispose()
         {
             StopCommunication();
+            _session.Dispatcher.Terminate();
             _session.Dispose();
         }
     }

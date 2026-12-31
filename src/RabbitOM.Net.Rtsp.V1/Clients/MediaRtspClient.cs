@@ -102,7 +102,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
         {
             // if we remove handler, etc.. and inject the session object
             // this class need the config, and increase coupling if we inject, config class, the session class, etc...
-
+            // create a sealed class InnerSession {} or RtspNetworkSession {}
+            // create an interface IMediaSession { }
+            // create TcpMediaSession
+            // create UdpMediaSession
+            // create MulticastMediaSession
+            // inject IMediaSession into the MediaRtspStateMachine and run
             return new MediaRtspStateMachine()
             {
                 RetryTimeout = Configuration.RetryInterval,
