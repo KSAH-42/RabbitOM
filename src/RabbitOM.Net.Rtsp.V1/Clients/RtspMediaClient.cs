@@ -186,6 +186,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         protected virtual IStateMachine CreateStateMachine()
         {
+            // TODO: used adapter
             return new RtspStateMachine( _networkSession , Configuration );
         }
 
