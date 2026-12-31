@@ -2,9 +2,9 @@
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-	public sealed class MediaRtspClientConfiguration
+	public sealed class RtspMediaClientConfiguration
 	{
-        public static MediaRtspClientConfiguration Empty { get; } = new MediaRtspClientConfiguration();
+        public static RtspMediaClientConfiguration Empty { get; } = new RtspMediaClientConfiguration();
 
 
 		public string Uri { get; init; }

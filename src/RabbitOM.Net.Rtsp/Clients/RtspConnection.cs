@@ -148,7 +148,7 @@ namespace RabbitOM.Net.Rtsp.Clients
             return _proxy.RequestManager.TrySendRequest( request , out response );
         }
 
-        public bool WaitForConnected( TimeSpan timeout )
+        public bool WaitForConnection( TimeSpan timeout )
         {
             return _proxy.WaitForConnected( timeout );
         }

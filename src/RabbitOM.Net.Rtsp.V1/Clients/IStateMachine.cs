@@ -1,14 +1,12 @@
-﻿
-using System;
-using System.Collections.Generic;
+﻿using System;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
     public interface IStateMachine : IDisposable
 	{
 		bool IsOpened { get; }
-		bool IsConnected { get; }
 		bool IsSetup { get; }
+		bool IsPlaying { get; }
 
 
 		bool Open();
@@ -18,7 +16,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		bool Play();
 		bool KeepAlive();
 		void TearDown();
-		void Close();
 		void Abort();
+		void Close();
 	}
 }

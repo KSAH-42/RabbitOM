@@ -12,7 +12,7 @@ namespace RabbitOM
             _actions = new Stack<Action>();
         }
 
-        public void AddAction( Action action )
+        public void PushAction( Action action )
         {
             ArgumentNullException.ThrowIfNull( action );
 

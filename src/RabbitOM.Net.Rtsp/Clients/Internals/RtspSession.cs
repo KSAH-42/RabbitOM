@@ -262,7 +262,7 @@ namespace RabbitOM.Net.Rtsp.Clients
 
         public bool WaitForOnline( TimeSpan timeout )
         {
-            return _connection.WaitForConnected( timeout );
+            return _connection.WaitForConnection( timeout );
         }
 
         public void Dispose()

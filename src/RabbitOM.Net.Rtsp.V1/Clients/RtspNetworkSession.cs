@@ -8,7 +8,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
 	using RabbitOM.Net.Sdp;
 
-	public sealed class MediaRtspNetworkSession : IDisposable
+	public sealed class RtspNetworkSession : IDisposable
 	{
 		private readonly IRtspConnection _connection;
 		private ImmutableDictionary<Guid,RtspTrackInfo> _tracks;
@@ -20,10 +20,9 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-		public MediaRtspNetworkSession( IRtspConnection connection )
+		public RtspNetworkSession( IRtspConnection connection )
 		{
 			ArgumentNullException.ThrowIfNull( connection );
-
 			_connection = connection;
 		}
 
@@ -31,16 +30,6 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-
-		public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
-		{
-			get => _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
-		}
-
-		public RtspTrackInfo SelectedTrack
-		{
-			get => _selectedTrack;
-		}
 
 		public bool IsOpened
 		{
@@ -52,12 +41,20 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			get => _connection.IsConnected;
 		}
 
-		public bool IsSetup
+		public RtspTrackInfo SelectedTrack
 		{
-			get => ! string.IsNullOrWhiteSpace( _sessionId );
+			get => _selectedTrack;
 		}
 
+		public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
+		{
+			get => _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
+		}
 
+		public string SessionId
+		{
+			get => _sessionId;
+		}
 
 
 
@@ -129,15 +126,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public bool Open( string uri , string userName , string password , TimeSpan timeout )
 		{
 			ArgumentNullException.ThrowIfNullOrWhiteSpace( uri );
+			ArgumentOutOfRangeException.ThrowIfEqual( true , string.IsNullOrWhiteSpace( userName ) && ! string.IsNullOrWhiteSpace( password ) );
 			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MinValue );
 			ArgumentOutOfRangeException.ThrowIfEqual( timeout , TimeSpan.MaxValue );
 
 			return _connection.TryOpen( uri , userName , password , timeout );
-		}
-
-		public bool WaitForConnection( TimeSpan timeout )
-		{
-			return _connection.WaitForConnected( timeout );
 		}
 
 		public bool Options()
@@ -268,6 +261,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			var result = _connection.KeepAlive( type ).As<KeepAliveRtspInvoker>().SetSessionId( _sessionId ).Invoke();
 
 			return result?.Succeed ?? false;
+		}
+
+		public bool WaitForConnection( TimeSpan timeout )
+		{
+			return _connection.WaitForConnection( timeout );
 		}
 
 		public void Close()

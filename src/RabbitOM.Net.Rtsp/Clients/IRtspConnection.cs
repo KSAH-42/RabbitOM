@@ -72,7 +72,7 @@ namespace RabbitOM.Net.Rtsp.Clients
 
         bool SendRequest( RtspMessageRequest request , out RtspMessageResponse response );
 
-        bool WaitForConnected( TimeSpan timeout );
+        bool WaitForConnection( TimeSpan timeout );
 
         IRtspInvoker Options();
 

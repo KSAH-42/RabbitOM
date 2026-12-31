@@ -1,12 +1,13 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
-    public class MediaRtspStateMachineRunner : IDisposable
+    public sealed class RtspStateMachineRunner : IDisposable
 	{
 		private readonly IStateMachine _stateMachine;
 
-		public MediaRtspStateMachineRunner( IStateMachine stateMachine )
+		public RtspStateMachineRunner( IStateMachine stateMachine )
 		{
 			ArgumentNullException.ThrowIfNull( stateMachine );
 			_stateMachine = stateMachine;
@@ -14,19 +15,19 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		public required TimeSpan RetryInterval { get; init; }
 		public required TimeSpan KeepAliveInterval { get; init; }
-		public TimeSpan IdleTimeout { get; protected set; }
+		public TimeSpan IdleTimeout { get; private set; }
 
-		public virtual void Run()
+		public void Run()
 		{
-			// by definition a finite state machine used used a state to control an execution flow
-			// here it's not the case, the reason come from to reduce the number of classe.
-			// normally a FSM is basically a switch case binds to methods and method change the current state.
-			// for instance DDD is good but it introduce a lot of classes to make the software more modular and make it more flexible
-			// use the rollbacker to add custom action to execute when something bad just happens
+			// normally a FSM is basically a switch case binds to methods and invoked depending to the current state.
+			// here i do something different to reduce the number of classes
+			// for instance DDD is good but it introduce but like any other patterns it's has drawbacks. it's introduce a lot of classes to make the software more modular and make it more flexible. but it's provide more cleaner implementation.
+			// Like multithread solve problems but introduce new challenges. That's the same thing of design pattern solve problems but introduce drawbacks.
+			// just below: use the rollbacker to add custom action to execute when something bad just happens
 
 			using var rollBacker = new ActionRollbacker();
 
-			rollBacker.AddAction( _stateMachine.Close );
+			rollBacker.PushAction( _stateMachine.Close );
 
 			if ( _stateMachine.IsOpened )
 			{
@@ -63,7 +64,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 					return;
 				}
 
-				rollBacker.AddAction( _stateMachine.TearDown );
+				rollBacker.PushAction( _stateMachine.TearDown );
 
 				if ( ! _stateMachine.Play() )
 				{
@@ -78,14 +79,10 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		public void Dispose()
 		{
-			Dispose( true );
-			GC.SuppressFinalize( this );
-		}
-
-		protected virtual void Dispose( bool disposing )
-		{
-			if ( _stateMachine.IsOpened && _stateMachine.IsSetup )
+			if ( _stateMachine.IsSetup )
 			{
+				Debug.Assert( _stateMachine.IsOpened );
+
 				_stateMachine.TearDown();
 			}
 

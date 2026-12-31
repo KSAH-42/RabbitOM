@@ -6,7 +6,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
     using RabbitOM.Threading;
 
-	public abstract class MediaRtspClient : IDisposable
+	public abstract class RtspMediaClient : IDisposable
     {
         public event EventHandler<RtspClientCommunicationStartedEventArgs> CommunicationStarted;
 
@@ -23,9 +23,9 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-        protected readonly MediaRtspNetworkSession _networkSession = new MediaRtspNetworkSession( new RtspConnection() );
+        protected readonly RtspNetworkSession _networkSession = new RtspNetworkSession( new RtspConnection() );
         private readonly BackgroundWorker _thread = new BackgroundWorker("Rtsp - client thread");
-        private MediaRtspClientConfiguration _configuration;
+        private RtspMediaClientConfiguration _configuration;
 
 
 
@@ -55,15 +55,15 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
             get => _networkSession.SelectedTrack?.UniqueId;
         }
 
-        public MediaRtspClientConfiguration Configuration
+        public RtspMediaClientConfiguration Configuration
         {
-            get => _configuration ?? MediaRtspClientConfiguration.Empty;
+            get => _configuration ?? RtspMediaClientConfiguration.Empty;
         }
 
 
 
 
-        public static void RaiseEvent( MediaRtspClient client , EventArgs e )
+        public static void RaiseEvent( RtspMediaClient client , EventArgs e )
         {
             ArgumentNullException.ThrowIfNull( client );
             ArgumentNullException.ThrowIfNull( e );
@@ -103,26 +103,39 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 
 
-        public bool Configure( MediaRtspClientConfiguration configuration )
+        public virtual bool CanConfigure( RtspMediaClientConfiguration configuration )
+        {
+            if ( configuration == null || _thread.IsStarted )
+            {
+                return false;
+            }
+
+            // TODO: create and use a validator class
+            _configuration = configuration;
+
+            return true;
+        }
+
+        public virtual void Configure( RtspMediaClientConfiguration configuration )
         {
             ArgumentNullException.ThrowIfNull( configuration );
 
             if ( _thread.IsStarted )
             {
-                return false;
+                throw new InvalidOperationException( "the client is already started" );
             }
 
+            // TODO: create and use a validator class
             _configuration = configuration;
-
-            return true;
         }
 
         public bool StartCommunication()
         {
             return _thread.Start( () =>
             {
-                using ( var runner = new MediaRtspStateMachineRunner( CreateStateMachine() ) { KeepAliveInterval = Configuration.KeepAliveInterval , RetryInterval = Configuration.RetryInterval } )
+                using ( var runner = new RtspStateMachineRunner( CreateStateMachine() ) { KeepAliveInterval = Configuration.KeepAliveInterval , RetryInterval = Configuration.RetryInterval } )
                 {
+                    // TODO: if the server close gracefully the socket or make ::shutdown( socket , SD_RECEIVE ) the runner will stay blocked try to find a kind of ::WSAWaitForMultipleEvents
                     while ( _thread.CanContinue( runner.IdleTimeout ) )
                     {
                         runner.Run();
@@ -173,7 +186,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         protected virtual IStateMachine CreateStateMachine()
         {
-            return new MediaRtspStateMachine( _networkSession , Configuration );
+            return new RtspStateMachine( _networkSession , Configuration );
         }
 
 
