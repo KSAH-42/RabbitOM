@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Threading;
 using System.Linq;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
@@ -10,6 +11,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 	public sealed class RtspNetworkSession : IDisposable
 	{
+		private readonly Lock _lock;
 		private readonly IRtspConnection _connection;
 		private ImmutableDictionary<Guid,RtspTrackInfo> _tracks;
 		private RtspTrackInfo _selectedTrack;
@@ -23,6 +25,8 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public RtspNetworkSession( IRtspConnection connection )
 		{
 			ArgumentNullException.ThrowIfNull( connection );
+
+			_lock = new Lock();
 			_connection = connection;
 		}
 
@@ -33,28 +37,54 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		public bool IsOpened
 		{
-			get => _connection.IsOpened;
+			get
+			{
+				return _connection.IsOpened;
+			}
 		}
 
 		public bool IsConnected
 		{
-			get => _connection.IsConnected;
-		}
-
-		public RtspTrackInfo SelectedTrack
-		{
-			get => _selectedTrack;
-		}
-
-		public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
-		{
-			get => _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
+			get
+			{
+				return _connection.IsConnected;
+			}
 		}
 
 		public string SessionId
 		{
-			get => _sessionId;
+			get
+			{
+				lock ( _lock )
+				{
+					return _sessionId;
+				}
+			}
 		}
+
+		public RtspTrackInfo SelectedTrack
+		{
+			get
+			{
+				lock ( _lock )
+				{
+					return _selectedTrack;
+				}
+			}
+		}
+
+		public IReadOnlyDictionary<Guid,RtspTrackInfo> MediaTracks
+		{
+			get
+			{
+				lock ( _lock )
+				{
+					return _tracks ?? ImmutableDictionary<Guid,RtspTrackInfo>.Empty;
+				}
+			}
+		}
+
+
 
 
 
@@ -170,16 +200,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 				return false;
 			}
 
-			_sessionId = result.Response.GetHeaderSessionId();
-
-			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			lock ( _lock )
 			{
-				return false;
+				_sessionId = result.Response.GetHeaderSessionId();
+				_selectedTrack = ! string.IsNullOrWhiteSpace( _sessionId ) ? track : null;
+				return _selectedTrack != null;
 			}
-
-			_selectedTrack = track;
-
-			return true;
 		}
 
 		public bool Setup( RtspTrackInfo track , int port )
@@ -198,16 +224,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 				return false;
 			}
 
-			_sessionId = result.Response.GetHeaderSessionId();
-
-			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			lock ( _lock )
 			{
-				return false;
+				_sessionId = result.Response.GetHeaderSessionId();
+				_selectedTrack = ! string.IsNullOrWhiteSpace( _sessionId ) ? track : null;
+				return _selectedTrack != null;
 			}
-
-			_selectedTrack = track;
-
-			return true;
 		}
 
 		public bool Setup( RtspTrackInfo track , string multicastAddress , int port , byte ttl )
@@ -230,16 +252,12 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 				return false;
 			}
 
-			_sessionId = result.Response.GetHeaderSessionId();
-
-			if ( ! string.IsNullOrWhiteSpace( _sessionId ) )
+			lock ( _lock )
 			{
-				return false;
+				_sessionId = result.Response.GetHeaderSessionId();
+				_selectedTrack = ! string.IsNullOrWhiteSpace( _sessionId ) ? track : null;
+				return _selectedTrack != null;
 			}
-
-			_selectedTrack = track;
-
-			return true;
 		}
 
 		public bool Play()
@@ -271,23 +289,29 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 		public void Close()
 		{
 			_connection.Close();
-			_tracks = null;
-			_selectedTrack = null;
-			_sessionId = null;
+			ClearInternals();
 		}
 
 		public void Abort()
 		{
 			_connection.Abort();
-			_tracks = null;
-			_selectedTrack = null;
-			_sessionId = null;
+			ClearInternals();
 		}
 
 		public void Dispose()
 		{
-			Close();
 			_connection.Dispose();
+			ClearInternals();
+		}
+
+		private void ClearInternals()
+		{
+			lock ( _lock )
+			{
+				_tracks = null;
+				_selectedTrack = null;
+				_sessionId = null;
+			}
 		}
 	}
 }
