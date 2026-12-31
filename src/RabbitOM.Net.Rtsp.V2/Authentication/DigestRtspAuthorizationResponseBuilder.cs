@@ -68,7 +68,10 @@ namespace RabbitOM.Net.RtspV2.Authentication
                 algorithm = DigestRtspAlgorithm.CreateSHA512();
             }
 
-            if ( algorithm == null ) { return string.Empty; }
+            if ( algorithm == null )
+            {
+                return string.Empty;
+            }
 
             using ( algorithm )
             {
