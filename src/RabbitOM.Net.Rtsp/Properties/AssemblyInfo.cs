@@ -7,5 +7,5 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyTitle("RabbitOM")]
 [assembly: AssemblyDescription("Network communication library")]
 [assembly: AssemblyTrademark("RabbitOM™")]
-[assembly: AssemblyVersion("2.3.0.*")]
+[assembly: AssemblyVersion("2.3.1.*")]
 [assembly: InternalsVisibleTo( "RabbitOM.Net.Rtsp.V1" )]
