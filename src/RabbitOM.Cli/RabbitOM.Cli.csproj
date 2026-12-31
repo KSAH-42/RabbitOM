@@ -11,9 +11,4 @@
 	  <Deterministic>false</Deterministic>
 	  <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Folder Include="Attributes\" />
-  </ItemGroup>
-
 </Project>
