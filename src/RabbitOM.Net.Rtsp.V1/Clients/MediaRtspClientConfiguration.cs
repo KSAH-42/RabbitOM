@@ -29,6 +29,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
         public RtspKeepAliveType KeepAliveType { get; init; }
 
+        // TODO: add an enum to retrieve metadata 
         public RtspMediaFormat MediaFormat { get; init; }
 
         public RtspDeliveryMode DeliveryMode { get; init; }
