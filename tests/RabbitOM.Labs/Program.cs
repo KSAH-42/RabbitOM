@@ -7,20 +7,4 @@ namespace RabbitOM.Labs
 		{
 		}
 	}
-
-	public sealed class Data
-	{
-		private readonly object _lock = new ();
-		private string _value;
-
-		public string Value { get => _value; }
-
-		public void SetValue( string value )
-		{
-			lock ( _lock )
-			{
-				_value = value;
-			}
-		}
-	}
 }
