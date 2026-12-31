@@ -7,15 +7,24 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 	{
 		private readonly IStateMachine _stateMachine;
 
+
+
 		public RtspStateMachineRunner( IStateMachine stateMachine )
 		{
 			ArgumentNullException.ThrowIfNull( stateMachine );
+
 			_stateMachine = stateMachine;
 		}
 
+
+
 		public required TimeSpan RetryInterval { get; init; }
+
 		public required TimeSpan KeepAliveInterval { get; init; }
+
 		public TimeSpan IdleTimeout { get; private set; }
+
+
 
 		public void Run()
 		{
