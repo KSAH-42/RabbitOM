@@ -9,7 +9,6 @@ using System.Windows.Media.Imaging;
 namespace RabbitOM.Player
 {
 	using RabbitOM.Net.Rtsp;
-	using RabbitOM.Net.Rtsp.Clients;
 	using RabbitOM.Player.Configuration;
     using RabbitOM.Player.Controls;
 	using RabbitOM.Player.Data;
@@ -25,6 +24,7 @@ namespace RabbitOM.Player
         public static readonly DependencyProperty StreamingStatusProperty = DependencyProperty.Register( nameof(StreamingStatus), typeof(bool) , typeof(MainWindow) );
         public static readonly DependencyProperty SelectedSourceProperty = DependencyProperty.Register( nameof(SelectedSource), typeof(string) , typeof(MainWindow) );
         public static readonly DependencyProperty StretchImageProperty = DependencyProperty.Register( nameof(StretchImage), typeof(Stretch) , typeof(MainWindow) , new PropertyMetadata(Stretch.Fill,OnStretchImageChanged) );
+        public static readonly DependencyProperty EditUriSourcesProperty = DependencyProperty.Register( nameof(EditUriSources), typeof(bool) , typeof(MainWindow) , new PropertyMetadata( false ) );
 
 
 
@@ -51,6 +51,7 @@ namespace RabbitOM.Player
             CommandBindings.Add( new CommandBinding( SaveImageCommand , OnSaveImage , OnCanSaveImage ));
             CommandBindings.Add( new CommandBinding( TabNextCommand , OnTabNext ) );
             CommandBindings.Add( new CommandBinding( ToggleStartScriptCommand , OnToggleStartStopScript ) );
+            CommandBindings.Add( new CommandBinding( ToggleEditUriSourcesCommand , OnToggleEditUrisSources ) );
 
             _scriptEditor.Runner = new ScriptRunner();
         }
@@ -79,6 +80,7 @@ namespace RabbitOM.Player
         public RoutedCommand StretchCommand { get; } = new RoutedCommand();
         public RoutedCommand TabNextCommand { get; } = new RoutedCommand();
         public RoutedCommand ToggleStartScriptCommand { get; } = new RoutedCommand();
+        public RoutedCommand ToggleEditUriSourcesCommand { get; } = new RoutedCommand();
 
 
 
@@ -126,6 +128,12 @@ namespace RabbitOM.Player
         {
             get => (Stretch) GetValue( StretchImageProperty );
             set => SetValue( StretchImageProperty , value );
+        }
+
+        public bool EditUriSources
+        {
+            get => (bool) GetValue( EditUriSourcesProperty );
+            set => SetValue( EditUriSourcesProperty , value );
         }
 
         public ObservableCollection<string> Sources { get; } = new ObservableCollection<string>(
@@ -433,6 +441,11 @@ namespace RabbitOM.Player
             {
                 _scriptEditor.RunScript();
             }
+        }
+
+        private void OnToggleEditUrisSources( object sender , ExecutedRoutedEventArgs e )
+        {
+            EditUriSources = !EditUriSources;
         }
 
 

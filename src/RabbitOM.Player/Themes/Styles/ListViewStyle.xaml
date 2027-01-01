@@ -135,7 +135,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="ItemsControl.AlternationIndex" Value="1">
-                            <Setter TargetName="PART_ItemGridBorder" Property="Border.Background" Value="#133A3A3A" />
+							<Setter TargetName="PART_ItemGridBorder" Property="Border.Background" Value="#FF1B1B1B" />
                         </Trigger>
                         <Trigger Property="UIElement.IsMouseOver" Value="True">
                             <Setter TargetName="PART_ItemGridBorder" Property="Border.Background" Value="#FF656565" />

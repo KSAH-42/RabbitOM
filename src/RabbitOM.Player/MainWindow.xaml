@@ -17,6 +17,7 @@
 		Style="{DynamicResource WindowStyle}"
         Icon="pack://application:,,,/icon.ico"
         WindowState="Maximized"
+		Background="#FF2F2F2F" 
 		>
 
 	<Window.Resources>
@@ -24,6 +25,7 @@
 		<converters:BooleanVisibilityValueConverter x:Key="BooleanVisibilityValueConverter" />
 		<converters:VisibilityBooleanValueConverter x:Key="VisibilityBooleanValueConverter" />
 		<converters:BooleanStringValueConverter x:Key="StreamingStatusValueConverter" TrueString="Stop" FalseString="Play" />
+		<converters:RevertBooleanValueConverter x:Key="RevertBooleanValueConverter" />
 	</Window.Resources>
 
 	<Window.InputBindings>
@@ -52,7 +54,7 @@
 
 	<DockPanel>
 
-		<Menu DockPanel.Dock="Top" Visibility="{Binding MainMenuVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}" >
+		<Menu Background="#FF2F2F2F" DockPanel.Dock="Top" Visibility="{Binding MainMenuVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}" >
 
 			<MenuItem Header="APPLICATION">
 				<MenuItem Header="Quit" Command="{x:Static ApplicationCommands.Close}" />
@@ -77,6 +79,11 @@
 				<MenuItem Header="Toggle bar address" 
 						  Command="{Binding ToggleBarAddressCommand,RelativeSource={RelativeSource AncestorType=Window}}" 
 						  InputGestureText="F9" 
+						  />
+
+				<MenuItem Header="Edit bar address" 
+						  IsChecked="{Binding EditUriSources,Mode=OneWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
+						  Command="{Binding ToggleEditUriSourcesCommand,RelativeSource={RelativeSource AncestorType=Window}}"
 						  />
 
 				<Separator/>
@@ -109,6 +116,7 @@
 						  Command="{Binding TabNextCommand,RelativeSource={RelativeSource AncestorType=Window}}"
 						  InputGestureText="F8" 
 						  />
+				
 			</MenuItem>
 
 			<MenuItem Header="HELP">
@@ -128,7 +136,7 @@
 				<RowDefinition Height="*" />
 			</Grid.RowDefinitions>
 
-			<StackPanel Grid.Row="0" Margin="0,3,0,0" Height="36" Visibility="{Binding BarAddressVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"  >
+			<StackPanel Grid.Row="0" Margin="0,3,0,0" Height="37" Visibility="{Binding BarAddressVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"  >
 
 				<Grid>
 
@@ -141,7 +149,7 @@
 
 					<Grid Grid.Column="0">
 
-						<TextBlock Margin="10,5,1,1"
+						<TextBlock Margin="10,3,1,1"
 								   HorizontalAlignment="Left" 
 								   VerticalAlignment="Top" 
 								   Foreground="White"
@@ -157,17 +165,21 @@
 							<ColumnDefinition Width="178*"/>
 							<ColumnDefinition Width="39*"/>
 							<ColumnDefinition Width="96*"/>
-							<ColumnDefinition Width="344*"/>
+							<ColumnDefinition Width="52*"/>
+							<ColumnDefinition Width="292*"/>
 						</Grid.ColumnDefinitions>
 
 						<ComboBox x:Name="UriSources"
 									VerticalAlignment="Center" 
 									SelectedIndex="0" 
 									Height="29" 
-									IsEditable="True" 
+									IsEditable="{Binding EditUriSources,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}" 
+								    IsReadOnly="{Binding EditUriSources,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window},Converter={StaticResource RevertBooleanValueConverter}}" 
+								    Background="#FF1F1F1F"
 									Text="{Binding SelectedSource,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
 									ItemsSource="{Binding Sources,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
-									MaxDropDownHeight="350" Grid.ColumnSpan="4"
+									MaxDropDownHeight="390" 
+								    Grid.ColumnSpan="5"
 									/>
 
 					</Grid>

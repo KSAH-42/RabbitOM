@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
 	  <UseArtifactsOutput>true</UseArtifactsOutput>
-	  <ArtifactsPath>..\..\output\artifacts</ArtifactsPath>
+	  <ArtifactsPath>..\..\output</ArtifactsPath>
   </PropertyGroup>
 </Project>
