@@ -7,6 +7,7 @@ using System.Linq;
 
 namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 {
+	using RabbitOM.Net.Rtsp.Headers;
 	using RabbitOM.Net.Sdp;
 
 	public sealed class RtspNetworkSession : IDisposable
@@ -200,6 +201,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 				return false;
 			}
 
+			if ( ! TransportRtspHeader.IsInterleavedTransport( result.Response.GetHeader<TransportRtspHeader>() ) )
+			{
+				OnWarning( "Interleaved transport expected" );
+			}
+
 			lock ( _lock )
 			{
 				_sessionId = result.Response.GetHeaderSessionId();
@@ -222,6 +228,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			if ( result == null || ! result.Succeed )
 			{
 				return false;
+			}
+
+			if ( ! TransportRtspHeader.IsUdpTransport( result.Response.GetHeader<TransportRtspHeader>() ) )
+			{
+				OnWarning( "UDP transport expected" );
 			}
 
 			lock ( _lock )
@@ -250,6 +261,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 			if ( result == null || ! result.Succeed )
 			{
 				return false;
+			}
+
+			if ( ! TransportRtspHeader.IsMulticastTransport( result.Response.GetHeader<TransportRtspHeader>() ) )
+			{
+				OnWarning( "multicast transport expected" );
 			}
 
 			lock ( _lock )
@@ -312,6 +328,11 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 				_selectedTrack = null;
 				_sessionId = null;
 			}
+		}
+
+		private void OnWarning( string message )
+		{
+			Trace.WriteLine( $"RabbitOM.Net.Rtsp warning: {message}" );
 		}
 	}
 }
