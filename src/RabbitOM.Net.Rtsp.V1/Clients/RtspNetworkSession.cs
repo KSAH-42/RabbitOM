@@ -332,7 +332,7 @@ namespace RabbitOM.Net.Rtsp.Clients.Experimentation
 
 		private void OnWarning( string message )
 		{
-			Trace.WriteLine( $"RabbitOM.Net.Rtsp warning: {message}" );
+			Debug.WriteLine( $"RabbitOM.Net.Rtsp warning: {message}" );
 		}
 	}
 }
