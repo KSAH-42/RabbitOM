@@ -325,6 +325,9 @@ namespace RabbitOM.Net.Rtsp
                     return RtspHeaderFieldNames.RtpAvpTcp;
 
                 case RtspTransportType.RTP_AVP_UDP:
+                    return RtspHeaderFieldNames.RtpAvpUdp;
+
+                case RtspTransportType.RTP_AVP:
                     return RtspHeaderFieldNames.RtpAvp;
             }
 
@@ -904,7 +907,7 @@ namespace RabbitOM.Net.Rtsp
 
             if (string.Compare(RtspHeaderFieldNames.RtpAvp, method, ignoreCase) == 0)
             {
-                return RtspTransportType.RTP_AVP_UDP;
+                return RtspTransportType.RTP_AVP;
             }
 
             if (string.Compare(RtspHeaderFieldNames.RtpAvpUdp, method, ignoreCase) == 0)

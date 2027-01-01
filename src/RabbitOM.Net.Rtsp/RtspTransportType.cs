@@ -21,5 +21,10 @@ namespace RabbitOM.Net.Rtsp
         /// RTP over TCP
         /// </summary>
         RTP_AVP_TCP,
+
+        /// <summary>
+        /// RTP
+        /// </summary>
+        RTP_AVP,
     }
 }
