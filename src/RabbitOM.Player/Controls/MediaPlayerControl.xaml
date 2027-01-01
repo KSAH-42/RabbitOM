@@ -23,14 +23,6 @@
           Background="Black"
 		  >
 
-		<controls:CommunicationStatusControl Fill="White"
-											 VerticalAlignment="Center" 
-                                             HorizontalAlignment="Center" 
-                                             Foreground="White"
-                                             ConnectingMessage="Connecting..."
-                                             ConnectingStatus="{Binding IsConnecting,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                             />
-
 		<controls:ViewPortControl x:Name="_viewport"
                x:FieldModifier="private"
                Margin="0,0,0,0" 
@@ -38,10 +30,19 @@
                UseLayoutRounding="True" 
 			   HorizontalAlignment="Stretch"
                VerticalAlignment="Stretch"
+			   Background="{Binding Background,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=UserControl}}"
 			   StretchImage="{Binding StretchImage,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=UserControl}}"
                />
 
-        <controls:NetworkStatisticsControl x:Name="_statistics" 
+		<controls:CommunicationStatusControl Fill="White"
+									 VerticalAlignment="Center" 
+                                     HorizontalAlignment="Center" 
+                                     Foreground="White"
+                                     ConnectingMessage="Connecting..."
+                                     ConnectingStatus="{Binding IsConnecting,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                     />
+
+		<controls:NetworkStatisticsControl x:Name="_statistics" 
                                            x:FieldModifier="private"
                                            Margin="10,20,0,0" 
                                            HorizontalAlignment="Left"

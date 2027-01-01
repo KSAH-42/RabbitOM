@@ -45,7 +45,7 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
 			    Stretch="{Binding StretchImage,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=UserControl}}"
-                >
+			    >
 			<Image.RenderTransform>
 				<TransformGroup>
 					<ScaleTransform x:Name="ImageScale" />

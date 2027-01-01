@@ -116,7 +116,7 @@
 						  Command="{Binding TabNextCommand,RelativeSource={RelativeSource AncestorType=Window}}"
 						  InputGestureText="F8" 
 						  />
-				
+
 			</MenuItem>
 
 			<MenuItem Header="HELP">
@@ -276,8 +276,16 @@
                                                          StretchImage="{Binding StretchImage,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
                                                          SourceVisibility="{Binding InfoVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
                                                          StatisticsVisibility="{Binding StatisticsVisibility,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged,RelativeSource={RelativeSource AncestorType=Window}}"
-														 SourceMargin="0,0,0,42" 
-														 />
+														 SourceMargin="0,0,0,42"
+														 >
+								<controls:MediaPlayerControl.Background>
+									<LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+										<GradientStop Color="#FF2F2F2F" Offset="0"/>
+										<GradientStop Color="#FF1A1A1A" Offset="1"/>
+									</LinearGradientBrush>
+								</controls:MediaPlayerControl.Background>
+
+							</controls:MediaPlayerControl>
 
 						</Grid>
 

@@ -43,7 +43,7 @@ namespace RabbitOM.Player.Controls
 
             CommandBindings.Add( new CommandBinding( PlayCommand , (s,e ) => Play() ) );
             CommandBindings.Add( new CommandBinding( StopCommand , (s,e ) => Stop() ) );
-
+            
             Transport = new TcpMediaPlayerTransport();
             _errors = new ObservableCollection<ErrorInfo>();
             _host = new Host( this );
