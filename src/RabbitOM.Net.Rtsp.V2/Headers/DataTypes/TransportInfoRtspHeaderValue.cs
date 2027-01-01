@@ -1,4 +1,5 @@
-﻿using System;
+﻿// TODO: review there is some modifications on the V1 ( take care about AVP and AVP/UDP which are the same and include static valid validation method like IsInterleavedTransport , IsUdpTransport etc...
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -128,6 +129,23 @@ namespace RabbitOM.Net.RtspV2.Headers.DataTypes
         {
             return RtspHeaderValueValidator.IsWellFormed( RtspHeaderValueSanitizer.UnQuotesWithTrim( value ) );
         }
+
+
+        public static bool IsInterleavedTransport( TransportInfoRtspHeaderValue header )
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsUdpTransport( TransportInfoRtspHeaderValue header )
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool IsMulticastTransport( TransportInfoRtspHeaderValue header )
+        {
+            throw new NotImplementedException();
+        }
+
         public static bool TryParse( string input , out TransportInfoRtspHeaderValue result )
         {
             result = null;
