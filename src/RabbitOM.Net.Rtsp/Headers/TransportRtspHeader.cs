@@ -416,14 +416,19 @@ namespace RabbitOM.Net.Rtsp.Headers
                     {
                         #region PARSE SIMPLE ELEMENTS
 
-                        if ( reader.IsRtpAvpElementType || reader.IsRtpAvpUdpElementType )
+                        if ( reader.IsRtpAvpElementType)
                         {
-                            result.TransportType = RtspTransportType.RTP_AVP_UDP;
+                            result.TransportType = RtspTransportType.RTP_AVP;
                         }
 
                         if ( reader.IsRtpAvpTcpElementType )
                         {
                             result.TransportType = RtspTransportType.RTP_AVP_TCP;
+                        }
+
+                        if ( reader.IsRtpAvpUdpElementType )
+                        {
+                            result.TransportType = RtspTransportType.RTP_AVP_UDP;
                         }
 
                         if ( reader.IsMulticastElementType )
@@ -442,6 +447,103 @@ namespace RabbitOM.Net.Rtsp.Headers
 
                 return true;
             }
+        }
+
+
+
+
+
+
+
+        /// <summary>
+        /// Check if the header is interleaved transport
+        /// </summary>
+        /// <param name="header">the header</param>
+        /// <returns>returns true for a success, otherwise false</returns>
+        public static bool IsInterleavedTransport( TransportRtspHeader header )
+        {
+            if ( header == null )
+            {
+                return false;
+            }
+
+            if ( header.TransportType != RtspTransportType.RTP_AVP_TCP )
+            {
+                return false;
+            }
+
+            // allow unknown
+            if ( header.TransportType != RtspTransportType.RTP_AVP_TCP || header.TransportType != RtspTransportType.Unknown )
+            {
+                return false;
+            }
+
+            if ( header.ClientPort.Rtp >= 0 && header.ClientPort.Rtcp >= 0 && header.ClientPort.Rtp != header.ClientPort.Rtcp )
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Check if the header is udp transport
+        /// </summary>
+        /// <param name="header">the header</param>
+        /// <returns>returns true for a success, otherwise false</returns>
+        public static bool IsUdpTransport( TransportRtspHeader header )
+        {
+            if ( header == null )
+            {
+                return false;
+            }
+
+            if ( header.TransportType != RtspTransportType.RTP_AVP_UDP || header.TransportType != RtspTransportType.RTP_AVP )
+            {
+                return false;
+            }
+
+            if ( header.TransmissionType != RtspTransmissionType.Unicast )
+            {
+                return false;
+            }
+
+            if ( header.ClientPort.Rtp <= 0 || header.ClientPort.Rtcp <= 0 )
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Check if the header is udp transport
+        /// </summary>
+        /// <param name="header">the header</param>
+        /// <returns>returns true for a success, otherwise false</returns>
+        public static bool IsMulticastTransport( TransportRtspHeader header )
+        {
+            if ( header == null )
+            {
+                return false;
+            }
+
+            if ( header.TransportType != RtspTransportType.RTP_AVP_UDP || header.TransportType != RtspTransportType.RTP_AVP )
+            {
+                return false;
+            }
+
+            if ( header.TransmissionType != RtspTransmissionType.Multicast )
+            {
+                return false;
+            }
+
+            if ( string.IsNullOrWhiteSpace( header.Destination ) )
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }
